@@ -89,6 +89,7 @@ Assistant5 维护本地数据库和云端权限，会依据 `permission_config.t
   - **connect/disconnect**：SDK 的 `list_devices_json` 只返回 Ready 会话，因此这两个动作显式传 `device` 时只把它当作已知 key 直接交给 `mspeech_dm_connect` / `mspeech_dm_disconnect`；若该 key 恰好在 Ready 列表里，也会先解析 MAC/型号别名。省略 `device` 时仍要求恰好一台 Ready 设备。注意：这只是把非 Ready key 也交给 SDK 决定，**并不意味着 SDK 一定能重连**；实测 AM50 BLE 在 `disconnect` 后 `connect` 返回 `-22`（见验证记录），重新扫描需禁用再启用插件或重启 DSH。
 - `lib/tool.js`：`mspeech_device` 工具定义、参数检查、把各 action 分派到同一 service。
 - `index.js`：`ctx.effect` 安装期间 `service.start()`；cleanup 与 `process` exit 钩子调用 `service.dispose()`。不要在该进程内再实例化第二个 `DeviceService`（addon 的 `ALREADY_OPEN` 会阻止单进程双 BLE 实例）。
+- `lib/ui-protocol.js` / `lib/ui-remote.js`：面向界面的两个 Typert Remote 方法 `state()`、`invoke(request)`。`state` 只读快照与 `recentWrites`；`invoke` 通过白名单 action 调用同一个 `DeviceService`，不新增第二个句柄。`ui.*Requests` 计数写入 `mspeech_device status`，用于确认界面确实在调用 Host。
 
 ## 4. 动态库来源与哈希
 
@@ -114,11 +115,25 @@ Windows 的 `mspeech_device.dll`、`libusb-1.0.dll`、`vcruntime140*.dll` 从 As
 5. **DSH 插件生命周期**：用 `plugin_manager set_plugin target=include:mspeech-device enabled=false` 禁用后重新启用；重新启用后的工具 `status` 显示 `lifecycle=active`，`lastClose` 为 `ok=true, stopCode=0, destroyCode=0, handleReleased=true, unloaded=true`，并重新发现设备，说明旧句柄/单例被正确清理，没有 `ALREADY_OPEN`。
 6. **macOS 卸载观察**：在独立测试里，`dlclose` 返回成功，`handleHeld`/`libraryLoaded` 都变 false，`lastClose.ok=true`、`handleReleased=true`，但 `libraryMapped=true`（`dlopen(RTLD_NOLOAD)` 仍能找到镜像）且 `lastClose.fullyUnloaded=false`；多次 open/close 仍成功。镜像为何仍可见（平台 dyld 行为、内部其它引用等）未定位；`stillLoaded` / `fullyUnloaded` 只报告这一事实，不能据此断言引用计数为零。Windows 的运行时行为未在真机验证。
 7. **connect 边界（AM50 BLE）**：在 DSH 工具中先 `disconnect(device=会话 key)` 成功，`list` 返回 0 台；立即用同一 key 调用 `connect` 得到 SDK `-22 MSPEECH_ERR_DEVICE_KEY_NOT_FOUND`。禁用再启用插件后自动扫描重新连接（`deviceCount=1`、lifecycle=active）。因此工具、README 和错误提示不再把 `connect` 描述成任意已知 key 都能重新发现设备；`connect` 仅对管理器仍跟踪的 key 有意义。
+8. **DSH *Client* 界面（真实运行中页面）**：`cordis_inspect Slots.listSubTree` 显示 `sidebar.panellist` 的 `mspeech-device-panel`、`settings.section` 的 `mspeech-device-settings`、`main` 的 `mspeech-device-panel` 均为 `active:true`。`mspeech_device action=status` 的 `ui.stateRequests` 在运行期间由 3 增长到 106，证明 Client bundle 不仅编译成功，而且正在通过 Typert Remote 调用 Host 的 `state()`（不是只做了静态 slot 注册）。此阶段 `ui.invokeRequests=0`，因为未通过真实鼠标点击面板。
+9. **UI 自动化测试**：`node scripts/test-ui.mjs` 用 jsdom + React 19 渲染真实 `view.jsx`，验证 DPI 1600 预设→应用、回报率 500→应用、呼吸/单色灯光应用参数、错误提示、空设备状态、中英文切换以及控制器失败结果；`node scripts/test-ui-remote.mjs` 验证 Host `state/invoke` 的 action 映射、Zod 输入校验和失败结果。静态检查 `node --check dist/client.js` 通过，打包后的 client bundle 注册了 `apply`/`inject` 两个导出。
 
-## 6. 尚未验证 / 边界
+## 6. DSH 桌面端界面
+
+参考 [SonicloudTech/dsh-sonicloud-device](https://github.com/SonicloudTech/dsh-sonicloud-device)（clone 时 `25e06d6`）的实现思路：
+
+- `package.json` 的 `dsh.client.platform = 'web'` + `exports['./client']`，用 esbuild 把 React/Client 源打成 CJS 形态的 `dist/client.js`，外面包一层 `window.__ModuleLoader__.load({id, factory(require){...}})`；`react` 留给宿主的模块表。
+- 客户端同时注册 `settings.section`（及同 id 的 `settings.section.icon`）和 `sidebar.panellist` + `main`（相同 key），用户既可以从侧边栏打开独立面板，也可以在设置里找到同一份界面。注册归子作用域持有，由插件卸载时的 `ui.dispose()`/`unmountRemote()` 清理。
+- Host 使用 `TypertRemoteService`；`ctx.typert.register(TYPERT)` 注册描述符，客户端用 `ctx.remote.$mount(REMOTE)` 挂载后再 `ctx.inject(['remote.mspeechDevice','slots'], ...)` 使用命名空间。Host/Client 共享同一份 `DeviceService`，UI 不接触原生动态库或第二个设备管理器。
+- Reference 用 stream/`watch` 推送状态并依赖 DSH 的 UI primitives；本插件为兼容 0.3.0-rc.3 和避免直接依赖会变的 Client 组件包，改为轮询 `state()`（2 s）和通用 `invoke(request)` 两个 Remote 方法，控件全部自绘并使用 `--dsw-alias-*` 主题 token。页面只覆盖最常用的 DPI、回报率和 AM50 灯光；其余仍由 `mspeech_device` 工具调用同一个 Host service。
+- 型号能力按当前交付证据门控：AM50 Pro（1044）的预设来自 Assistant5 缓存权限表（DPI 800/1200/1600/3200；回报率 BLE 125、USB 125/500/1000/2000、有线 125/500/1000/2000/4000；灯效仅 1/3，UI 另提供 0=关闭）。未知型号不显示预设、不显示 `set_light` 控件，只保留自定义数值输入并提示可能被设备忽略；灯光卡提示改用原始工具，避免把 T8 背光误走 `set_light`。`touched` 草稿只在用户编辑时锁定，写入成功或外部读数变化后会重新同步（且编辑中的草稿不会被轮询覆盖）。
+- Client 源在 `src/client/`：`view.jsx` 设备摘要、DPI/回报率数值卡、灯光卡、最近写入；`controller.js` 负责轮询、错误状态、并发 busy guard；`i18n.js` 注册 `zh`/`en` 字典；`icon.jsx` 提供资源内 SVG。`dist/client.js` 已预构建并随包发布，普通用户无需 `npm install` 或构建。
+
+## 7. 尚未验证 / 边界
 
 - Windows x64 运行期（二进制已交叉编译，符号导出已验证，但无法在本机运行 Windows Node/Electron）。
 - macOS x86_64 运行期（addon 已是 universal，设备 dylib 为 x86_64 thin，未在 Intel 进程执行）。
 - SHOWCOME 真实设备、T8 背光设备；`set_light`/`set_backlight`/`set_led_intensity` 的真机写入（当前只做了参数语义与编译路径核对）。
 - `set_dpi` 之后同连接快照不更新的 AM50 延迟是设备/SDK 行为，不是本桥的缓存；可重新连接验证。
 - DSH 的插件详情页/图标在当前环境没有浏览器控制工具，因此未截图；已核对 manifest 的资源导出、locale 和 SVG 语法，渲染外观等待用户启用后查看。
+- 界面像素布局和真实鼠标点击路径尚未截图验证（CUA 在本机没有辅助功能/屏幕录制权限）。已验证真实 Client 的 slot 注册与 `state()` 轮询；`invoke` 的 Host 映射和 React 交互分别有测试，但没有在真实页面上点击按钮完成端到端写入。

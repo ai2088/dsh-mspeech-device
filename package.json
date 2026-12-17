@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-mspeech-device",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Control MSpeech/SHOWCOME devices with the MSpeechDriver-rs native device library.",
@@ -12,11 +12,14 @@
   "homepage": "https://github.com/ai2088/dsh-mspeech-device#readme",
   "exports": {
     ".": "./index.js",
+    "./client": "./dist/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "dist",
+    "src/client",
     "lib",
     "addon",
     "native",
@@ -36,6 +39,29 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
     }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.3"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.3",
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "test": "node scripts/test-tool-logic.mjs && node scripts/test-ui-remote.mjs && node scripts/test-ui.mjs",
+    "test:ui": "node scripts/test-ui.mjs && node scripts/test-ui-remote.mjs"
   }
 }

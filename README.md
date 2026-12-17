@@ -32,7 +32,7 @@ dsh plugin --profile <profile> add github:ai2088/dsh-mspeech-device#<commit-sha>
 在仓库目录执行 `npm pack` 生成一个自包含的 `.tgz`，把它发给对方后在 **添加插件** 中填入绝对路径；或使用：
 
 ```sh
-dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.1.0.tgz
+dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.2.0.tgz
 ```
 
 压缩包已包含原生桥与设备动态库，**无需**安装 Node、Rust，也无需运行构建脚本。
@@ -56,9 +56,29 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 
 默认频道是 `mspeech`，已用 **AM50 Pro（型号 1044，BLE）** 验证。若使用 SHOWCOME/PK200 等设备，需要按下文把 `channel` 改为 `showcome`。
 
+## 桌面界面
+
+启用插件后，不需要先和助手对话，直接打开界面即可设置：
+
+- 左侧边栏的 **MSpeech 设备** 图标（独立面板）；或
+- **设置 → MSpeech 设备**。
+
+界面包含：
+
+- 设备摘要：型号、连接方式、MAC、电量、固件、当前 DPI 和回报率；
+- 多设备切换；顶部状态徽标和刷新按钮；
+- **DPI**：AM50 Pro（1044）提供 `800 / 1200 / 1600 / 3200` 预设，也可输入自定义整数；其他型号只显示自定义输入；
+- **回报率**：AM50 Pro（1044）按连接方式给出预设：BLE 仅 `125 Hz`，USB `125 / 500 / 1000 / 2000 Hz`，有线 `125 / 500 / 1000 / 2000 / 4000 Hz`；也可输入自定义值；其他型号只显示自定义输入；
+- **灯光**：当前为 AM50 Pro（1044）开放可视化灯效：关闭、单色、呼吸；5 种预设颜色；呼吸模式支持第二种颜色；弱/正常/强三档亮度。其他型号显示“未开放”提示，继续用 `mspeech_device` 工具发送原始灯光或 T8 背光参数；
+- 最近写入记录和“读数来自设备缓存，写入后可能要重连才更新”的提示。
+
+界面不直接加载动态库，也不另外连接设备：它的每次状态读取和设置写入都经 Host 上同一个 `DeviceService` 和设备管理器完成。因此页面里的设置与 `mspeech_device` 工具共享同一个句柄、同一份写入记录和同一个生命周期。界面每 2 秒轮询一次状态，可在 `mspeech_device(action="status")` 的 `ui.stateRequests` / `ui.invokeRequests` 中看到调用计数。
+
+当前界面聚焦常用设置；休眠时间、滚轮、翻页、激光、触控板、T8 背光和 LED 亮度等仍通过 `mspeech_device` 工具操作。界面实现参考了 [SonicloudTech/dsh-sonicloud-device](https://github.com/SonicloudTech/dsh-sonicloud-device) 的 Client bundle + settings/sidebar slots + Host Typert Remote 模式；适配 DSH `0.3.0-rc.3` 时改为自绘控件、主题 token 和 `state()` / `invoke(request)` 两个 Remote 方法。细节见 [docs/ANALYSIS.md](docs/ANALYSIS.md)。
+
 ## 配置
 
-配置位于 bundle 的 `cordis.patch.yml` 中 `mspeech-device` 这一行。插件是 Host-only，**没有客户端配置表单**；修改后请禁用再启用插件（或重启 DSH）以加载新配置。
+配置位于 bundle 的 `cordis.patch.yml` 中 `mspeech-device` 这一行。插件没有独立配置表单（设备设置见上面的桌面界面）；修改配置后请禁用再启用插件（或重启 DSH）以加载新配置。
 
 如果想保留自己的配置、避免更新插件后被覆盖，可在当前 profile 的 `cordis.patch.yml` 顶层覆盖同一 `id`：
 
@@ -137,6 +157,8 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - DPI 写入 1600，重连后读回 1600，随后恢复 2100；
 - 禁用 → 启用插件后重新扫描并自动重连；
 - 关闭时 `stop/destroy` 返回 0、句柄释放、平台卸载 API 返回成功。
+- 运行中的 DSH Client 已加载预构建界面：`sidebar.panellist`、`main`、`settings.section` 均有本插件的活跃注册；Host Remote 的 `ui.stateRequests` 持续增长（实测从 3 到 106），说明界面正在通过 DSH Remote 实时读取设备状态。
+- 界面逻辑通过 jsdom + React 测试，覆盖 DPI / 回报率 / 灯光应用、错误提示、语言切换和控制器状态；Host UI Remote 的 `state` / `invoke` 参数映射另有单元测试。
 
 尚未验证：
 
@@ -144,10 +166,15 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - macOS x64 运行期；
 - SHOWCOME/PK200、T8 背光设备；
 - `set_light` / `set_backlight` / `set_led_intensity` 的真机写入效果（参数语义与 Assistant5 映射有单元测试）。
+- 实际窗口中的像素级布局/截图（本会话没有可用的截图权限）以及用真实鼠标点击面板触发 `invoke`（Remote 映射和 React 交互已分别测试）。
 
 ## 开发
 
 ```sh
+npm install                         # Client 构建/dev 测试依赖
+npm run build                       # 构建 dist/client.js（提交的预构建 Client）
+node scripts/test-ui.mjs            # jsdom 中的 React 渲染与交互测试
+node scripts/test-ui-remote.mjs     # Host UI Remote 的 state/invoke 映射测试
 node scripts/build-addon.mjs        # 重建 macOS universal + Windows x64 Node-API 桥
 node scripts/test-tool-logic.mjs    # 灯光映射/setter 路由的 stub 测试
 node scripts/test-addon.mjs --channel mspeech --wait 4000
@@ -159,6 +186,10 @@ node scripts/test-addon.mjs --channel mspeech --wait 4000
 index.js                   Host 插件入口与生命周期
 lib/service.js             设备服务、配置校验、工具调用逻辑
 lib/tool.js                mspeech_device 工具定义
+lib/ui-protocol.js         UI Remote 描述符、参数校验与 Typert 注册
+lib/ui-remote.js           Host UI Remote：state() / invoke(request)
+src/client/               React 界面源码：侧边栏面板、设置页和状态控制器
+dist/client.js            预构建的 Client bundle（由 npm run build 生成）
 native/src/addon.cpp       Node-API 原生桥（动态加载设备库）
 addon/                     已编译的 macOS/Windows 原生桥
 native/showcome/           设备动态库及运行时依赖
@@ -167,4 +198,4 @@ docs/                      C ABI 头文件、实现与验证分析
 
 ## 许可
 
-本项目原创的插件桥接、工具层、脚本和文档采用 [MIT License](LICENSE)。随包分发的 MSpeechDriver-rs 设备库/头文件、libusb 和 Microsoft VC runtime 不属于上述 MIT 授权范围，分别遵循其原项目条款；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [licenses/](licenses/)。
+本项目原创的插件桥接、工具层、Client 界面、脚本和文档采用 [MIT License](LICENSE)。随包分发的 MSpeechDriver-rs 设备库/头文件、libusb 和 Microsoft VC runtime 不属于上述 MIT 授权范围，分别遵循其原项目条款；Client 内打包的 `zod` 为 MIT 许可；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [licenses/](licenses/)。

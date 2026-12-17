@@ -1,0 +1,4 @@
+{
+  "plugin": "@local/dsh-mspeech-device",
+  "version": "0.2.0"
+}

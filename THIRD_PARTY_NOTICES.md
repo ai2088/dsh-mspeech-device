@@ -2,6 +2,12 @@
 
 The [MIT License](LICENSE) in this repository applies to the plugin bridge, tool layer, scripts, and documentation originally authored here. It does not relicense the third-party components listed below; those remain under their own terms.
 
+## zod
+
+- Used by the Host remote descriptors and bundled into `dist/client.js`.
+- License: MIT. The license text is included at [`licenses/zod-LICENSE.txt`](licenses/zod-LICENSE.txt).
+- Copyright (c) 2025 Colin McDonnell and contributors.
+
 ## libusb 1.0.30
 
 - Files: `native/showcome/macos_arm64/libusb-1.0.dylib`, `native/showcome/macos_x64/libusb-1.0.dylib`, `native/showcome/windows_x64/libusb-1.0.dll`
