@@ -1,0 +1,34 @@
+{
+  "name": "@local/dsh-mspeech-device",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Control MSpeech/SHOWCOME devices with the MSpeechDriver-rs native device library.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "addon",
+    "native",
+    "scripts",
+    "docs",
+    "licenses",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

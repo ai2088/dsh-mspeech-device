@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MSpeech 设备控制",
+    "description": "无需打开讯飞语音助手客户端，直接控制已连接的 MSpeech/SHOWCOME 鼠标、键盘或 USB 接收器。插件激活时加载内置的 macOS/Windows MSpeechDriver-rs 设备动态库，启动扫描和自动连接，并通过 `mspeech_device` 工具读取设备快照、设置 DPI、回报率、休眠、滚轮/翻页/激光、触控板灵敏度和灯光。禁用插件或退出 DSH 时停止扫描、销毁设备管理器句柄，并调用 dlclose/FreeLibrary。默认 `mspeech` 频道已用 AM50 Pro（型号 1044）验证；SHOWCOME 设备（如 PK200）请在配置里改为 `channel: showcome`。同一 BLE 设备不要让两个宿主同时占用控制链路。不包含 OTA、录音、配对、FTP 或任务屏操作。dlclose 后 macOS 可能仍能查到镜像映射（fullyUnloaded=false），其原因未下结论。"
+  }
+}

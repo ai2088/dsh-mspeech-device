@@ -1,0 +1,4 @@
+{
+  "darwin": "mspeech_device-darwin-684d752a11e9.node",
+  "win32-x64": "mspeech_device-win32-x64-475205b31f26.node"
+}

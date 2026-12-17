@@ -1,0 +1,13 @@
+- insert:
+    - id: mspeech-device
+      name: '@local/dsh-mspeech-device'
+      config:
+        channel: mspeech
+        enableUsb: true
+        enableBle: true
+        pairedOnly: false
+        autoConnect: true
+        usbScanIntervalMs: 0
+        deviceNames: ''
+        waitTimeoutMs: 3000
+        sdkRoot: ''

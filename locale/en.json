@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MSpeech device control",
+    "description": "Controls connected MSpeech/SHOWCOME mice, keyboards, and dongles without opening the voice-assistant client. On activation it loads the bundled macOS/Windows MSpeechDriver-rs device library, starts scanning and auto-connect, and exposes the `mspeech_device` tool for device snapshots, DPI, polling rate, sleep, wheel/flip/laser/touchpad settings, and lighting. Disabling the plugin or quitting DSH destroys the manager handle and calls dlclose/FreeLibrary. The default `mspeech` channel was checked with an AM50 Pro (model 1044); set `channel: showcome` in the plugin config for SHOWCOME devices (PK200 etc.). Only one host should own a BLE control link at a time. Not included: OTA, recording, pairing, FTP, or task-screen commands. After dlclose, macOS may still report the library image as mapped (fullyUnloaded:false); the cause is not asserted."
+  }
+}
