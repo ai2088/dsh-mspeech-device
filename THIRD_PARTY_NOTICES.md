@@ -1,6 +1,6 @@
 # Third-party notices
 
-This bundle redistributes the following third-party components alongside the user's MSpeechDriver-rs device library.
+The [MIT License](LICENSE) in this repository applies to the plugin bridge, tool layer, scripts, and documentation originally authored here. It does not relicense the third-party components listed below; those remain under their own terms.
 
 ## libusb 1.0.30
 
@@ -17,5 +17,5 @@ This bundle redistributes the following third-party components alongside the use
 ## MSpeechDriver-rs device library
 
 - Files: `native/showcome/*/libmspeech_device.dylib`, `native/showcome/windows_x64/mspeech_device.dll`, and the ABI headers under `docs/`.
-- Source: the user's `MSpeechDriver-rs` working tree, showcome channel build. See `docs/ANALYSIS.md` for the exact source commits and SHA-256 digests.
-- No separate license file was present in the inspected `MSpeechDriver-rs` tree at the time of packaging; redistribute only under the terms the project owner permits.
+- Source: the MSpeechDriver-rs project, showcome channel build. See [`docs/ANALYSIS.md`](docs/ANALYSIS.md) for the exact source commits and SHA-256 digests.
+- These binaries and headers are redistributed from MSpeechDriver-rs and are not relicensed by this repository's MIT License. No separate license file was present in the inspected MSpeechDriver-rs tree at the time of packaging; redistribute them only under the terms the project owner permits.

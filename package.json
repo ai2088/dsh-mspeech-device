@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "description": "Control MSpeech/SHOWCOME devices with the MSpeechDriver-rs native device library.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai2088/dsh-mspeech-device.git"
+  },
+  "homepage": "https://github.com/ai2088/dsh-mspeech-device#readme",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -21,6 +27,7 @@
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
+    "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
