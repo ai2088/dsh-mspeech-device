@@ -32,7 +32,7 @@ dsh plugin --profile <profile> add github:ai2088/dsh-mspeech-device#<commit-sha>
 在仓库目录执行 `npm pack` 生成一个自包含的 `.tgz`，把它发给对方后在 **添加插件** 中填入绝对路径；或使用：
 
 ```sh
-dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.3.1.tgz
+dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.3.2.tgz
 ```
 
 压缩包已包含原生桥与设备动态库，**无需**安装 Node、Rust，也无需运行构建脚本。
@@ -65,8 +65,8 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 
 ### 设备详情与即时设置
 
-- 设备详情区展示官方设备图片、真实名称、连接方式、MAC、电量百分比与电压、固件。真实名称来自 Assistant5 的 permission 配置，格式为 `型号名(MAC 末两段)`，例如 `AM50 Pro(e9:ff)`；多设备时用同一格式的按钮切换。UI 会过滤 USB 接收器条目本身，只列可设置的设备。型号、当前 DPI 和当前回报率不在设备详情区重复展示，它们分别在 DPI / 回报率设置卡中呈现。
-- 电量百分比按 MD-FastAPI `get_device_battery_level` 的规则计算：AM60（1042）使用 22 点实测放电 LUT 线性插值；干电池、键盘、特殊鼠标和标准设备使用各自的分段曲线；5000 mV 的充电中虚拟值返回 120，界面显示“充电中”。`mspeech_device` 的 `list` / `get` summary 也返回 `batteryPercent`（`batteryMillivolts` 保留）。
+- 设备详情区展示官方设备图片、真实名称，以及同级排列的 4 项事实：**连接方式、电量、MAC / 序列号、固件版本**。真实名称来自 Assistant5 的 permission 配置，格式为 `型号名(MAC 末两段)`，例如 `AM50 Pro(e9:ff)`；多设备时用同一格式的按钮切换。UI 会过滤 USB 接收器条目本身，只列可设置的设备。型号、当前 DPI 和当前回报率不在设备详情区重复展示，它们分别在 DPI / 回报率设置卡中呈现。
+- 电量百分比按 MD-FastAPI `get_device_battery_level` 的规则计算：AM60（1042）使用 22 点实测放电 LUT 线性插值；干电池、键盘、特殊鼠标和标准设备使用各自的分段曲线；5000 mV 的充电中虚拟值返回 120。界面只显示四舍五入后的整数百分比（例如 `98%`，120 按 100% 显示），不显示电压、小数或电量条。`mspeech_device` 的 `list` / `get` summary 也返回 `batteryPercent`（`batteryMillivolts` 保留）。
 - **DPI**：按 permission 的 `device_dpi` 区分两种设备。`multi_level:true`（AM50 Pro、AM60、AM50 Ultra 等 5 个型号）标为“可自定义”，可点击预设或输入自定义整数；`multi_level:false`（AM30、M610、M211 等）标为“固定档位”，只显示配置档位，点击显示 DPI 标签但写入 `api_value` 索引（例如 AM30 的 `2000` 档写入 `3`）。没有 `device_dpi` 的键盘/领麦不显示 DPI 控件。
 - **回报率**：按 permission 的 `device_polling_rate` 和当前连接方式（USB / BLE / 有线）显示该型号支持的档位，点击立即写入；没有配置时不显示该卡。
 - **灯光**：当前按 permission 中模板 2 的 RGB 灯光配置开放：灯效（关闭 + 配置的 effect 选项）、颜色（配置的 `colors` 选项，呼吸模式有第二色）、有 `brightness` 配置的型号显示亮度档位。T8 的 RGB 背光、M520 的 0..5 索引颜色等仍由 `mspeech_device` 工具处理；没有可视化能力的型号不会显示错误的灯光控件。
@@ -163,7 +163,8 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - 早期版本在 AM50 Pro（1044，BLE，`mspeech` 频道）上验证了 `list` / `get`、DPI 写入 1600 后重连读回、恢复 2100、`stop/destroy` 返回 0 与句柄释放。
 - **0.3.0 按需打开**：插件禁用再启用后、设备页面未打开时，`status` 为 `lifecycle=inactive`、`addonPath=null`、`error=null`、`ui.activeLeases=0`、`stateRequests=0`；调用 `mspeech_device list` 后立即变回 `closed`、`loaded=false`、`handleHeld=false`、`lastClose.ok=true`、`activeLeases=0`，证明工具只临时持有句柄。
 - **0.3.0 页面租约**：真实 DSH 窗口的 Orca 截图/AX 树确认标题“马道智能设备”、`已连接 3 台`、`AM60(ed:95)` / `AM30(9c:41)` / `T8 星火版(be:54)`、AM60 官方产品图、设备详情字段、可自定义 DPI、回报率与灯光卡片。页面显示期间 `status` 为 `lifecycle=active`、`activeLeases=1`、`stateRequests` 持续增长；切到会话后立即变为 `closed`、`handleHeld=false`、`loaded=false`、`activeLeases=0`、`stateRequests` 停止增长；再打开页面又变为 `active` 并重新扫描。
-- **0.3.1 设备详情与电量**：真实 DSH 窗口确认 AM30(9c:41) 的详情只显示连接方式/MAC、电量 `93.7%` + `3.97 V`（与 MD-FastAPI 规则一致）、固件 `1.2.0.7` 和电量条；不再显示型号、当前 DPI/当前回报率；最近写入模块与右上角“选择即可生效”提示已移除。当前窗口高度 1718×987 时全部设置可见。
+- **0.3.1 阶段设备详情**：真实 DSH 窗口曾确认 AM30(9c:41) 的详情不再显示型号、当前 DPI/当前回报率；最近写入模块与右上角“选择即可生效”提示已移除，电量值来自 MD-FastAPI 规则。
+- **0.3.2 设备详情布局**：详情改为同级 4 项事实（连接方式、电量、MAC / 序列号、固件版本），电量只显示整数百分比，无电压、小数和电量条。jsdom 测试断言标签顺序、整数值、无电压文本和 MAC/连接同级结构。Orca 无法在另一 Stage Manager 舞台后台点击，0.3.2 最新布局尚未重新获取真实窗口截图。
 - `npm test` 通过：MD-FastAPI 电量曲线（AM60 22 点 LUT、干电池/键盘/特殊鼠标/标准，含 summary 集成）、简化目录（69 型号/67 图/50 DPI/12 回报率/12 灯光）、工具逻辑、Host UI Remote 租约与图片 RPC、jsdom React 界面测试（真实名称、图片、电量、即时 DPI/回报率/灯光写入、固定档位写入索引、失败回滚、自动选中与中英文）。
 - 已核对 `dist/client.js` 语法和 `window.__ModuleLoader__.load` 注册导出。
 
@@ -172,7 +173,7 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - Windows x64、macOS x64 运行期；
 - SHOWCOME/PK200 等真机设备；T8 背光、M520 索引色、语音灯/离线灯/LED 亮度的可视化控制（仍通过工具参数）；
 - **真实 UI 点击触发的 `invoke`**：Orca 后台 AX 点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击被另一 Stage Manager 舞台拒绝，`ui.invokeRequests` 仍为 0。真实页面已确认 `enter/state/leave` 和租约切换；`invoke` 的 Host 映射与 React 控件调用链由自动化测试覆盖；
-- 窄窗口、浅色主题以及滚动到灯光卡底部未截图检查；已为页面根容器添加 `height:100%; max-height:100vh; overflow-y:auto` 的独立滚动样式，但更小窗口下的实际滚动尚未截图验证；真实 1718×987 暗色窗口截图已确认设备详情、产品图、电量和卡片布局；
+- 窄窗口、浅色主题以及滚动到灯光卡底部未截图检查；已为页面根容器添加 `height:100%; max-height:100vh; overflow-y:auto` 的独立滚动样式，但更小窗口下的实际滚动尚未截图验证；0.3.1 的 1718×987 暗色窗口截图已确认产品图、电量与卡片布局，0.3.2 的新事实网格由自动化测试覆盖；
 - `set_light` / `set_backlight` / `set_led_intensity` 的真机写入效果（参数语义与 Assistant5 映射有单元测试）。
 
 ## 开发

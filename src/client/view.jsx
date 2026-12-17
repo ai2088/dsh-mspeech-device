@@ -59,9 +59,6 @@ function deviceTitle(device, entry, t, language) {
   return suffix ? `${name}(${suffix})` : name;
 }
 
-function batteryLabel(value) {
-  return typeof value === 'number' && Number.isFinite(value) ? `${(value / 1000).toFixed(2)} V` : '—';
-}
 
 function currentDpiText(device, entry, language) {
   const value = device?.dpi;
@@ -162,11 +159,12 @@ function Notice({ notice }) {
   );
 }
 
-function batteryPercentText(device, t) {
+function batteryPercentText(device) {
   const value = Number(device.batteryPercent);
   if (device.batteryPercent === null || device.batteryPercent === undefined || !Number.isFinite(value)) return '—';
-  if (value >= 120) return t('charging');
-  return `${Math.round(value * 10) / 10}%`;
+  // The API may return one decimal (or 120 for charging). The device detail
+  // shows a plain whole-number percentage; no voltage, decimals, or bar.
+  return `${Math.max(0, Math.min(100, Math.round(value)))}%`;
 }
 
 function isLowBattery(device) {
@@ -177,14 +175,7 @@ function isLowBattery(device) {
 
 function DeviceHero({ device, entry, t, language, image }) {
   const title = deviceTitle(device, entry, t, language);
-  const percent = Number(device.batteryPercent);
-  const hasPercent = device.batteryPercent !== null && device.batteryPercent !== undefined && Number.isFinite(percent);
   const low = isLowBattery(device);
-  const percentText = batteryPercentText(device, t);
-  const percentWidth = hasPercent ? Math.max(0, Math.min(100, percent >= 120 ? 100 : percent)) : 0;
-  const voltage = typeof device.batteryMillivolts === 'number' && Number.isFinite(device.batteryMillivolts)
-    ? batteryLabel(device.batteryMillivolts)
-    : null;
 
   return (
     <section className="ms-card ms-hero">
@@ -196,27 +187,24 @@ function DeviceHero({ device, entry, t, language, image }) {
       <div className="ms-hero-info">
         <span className="ms-overline">{t('deviceDetail')}</span>
         <h3 className="ms-device-title">{title}</h3>
-        <p className="ms-device-meta">
-          {connectionLabel(device, t)}
-          {device.mac ? ` · MAC ${device.mac}` : ''}
-        </p>
-        {low ? <span className="ms-warn-pill">{t('lowBattery')}</span> : null}
-        <div className="ms-hero-facts">
-          <div className="ms-battery-fact">
-            <span className="ms-fact-label">{t('battery')}</span>
-            <div className="ms-battery-line">
-              <strong>{percentText}</strong>
-              {voltage ? <span className="ms-battery-voltage">{voltage}</span> : null}
-            </div>
-            <div className="ms-battery-track" role="img" aria-label={`${t('battery')} ${percentText}`}>
-              <span className={`ms-battery-fill${low ? ' is-low' : ''}`} style={{ width: `${percentWidth}%` }} />
-            </div>
+        <dl className="ms-facts">
+          <div>
+            <dt>{t('connection')}</dt>
+            <dd>{connectionLabel(device, t)}</dd>
           </div>
-          <div className="ms-firmware-fact">
-            <span className="ms-fact-label">{t('firmware')}</span>
-            <strong>{device.firmwareVersion ?? '—'}</strong>
+          <div>
+            <dt>{t('battery')}</dt>
+            <dd className={low ? 'is-low' : undefined}>{batteryPercentText(device)}</dd>
           </div>
-        </div>
+          <div>
+            <dt>{t('macSerial')}</dt>
+            <dd className="ms-fact-mono">{device.mac ?? '—'}</dd>
+          </div>
+          <div>
+            <dt>{t('firmware')}</dt>
+            <dd>{device.firmwareVersion ?? '—'}</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

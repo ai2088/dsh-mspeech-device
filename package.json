@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-mspeech-device",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "description": "Control MSpeech/SHOWCOME devices with the MSpeechDriver-rs native device library.",

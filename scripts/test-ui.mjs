@@ -35,7 +35,7 @@ const am50 = {
   dpi: 2100,
   pollingRate: 125,
   batteryMillivolts: 3724,
-  batteryPercent: 38,
+  batteryPercent: 93.7,
   firmwareVersion: '1.1.1.9',
   lightEffect: 3,
   lightColor: [0, 255, 255],
@@ -177,13 +177,16 @@ try {
   assert.equal(life.activate, 1);
   assert.match(container.textContent, /马道智能设备/);
   assert.match(container.textContent, /AM50 Pro\(e9:ff\)/);
-  assert.match(container.textContent, /3\.72 V/);
-  assert.match(container.textContent, /38%/);
-  assert.ok(container.querySelector('.ms-battery-track'));
   assert.equal(container.querySelector('.ms-instant-row'), null);
   assert.equal(container.querySelector('.ms-recent'), null);
   const hero = container.querySelector('.ms-hero');
-  assert.doesNotMatch(hero.textContent, /型号|当前 DPI|当前回报率/);
+  assert.match(hero.textContent, /94%/);
+  assert.doesNotMatch(hero.textContent, /93\.7|3\.72 V|型号|当前 DPI|当前回报率/);
+  assert.equal(hero.querySelector('.ms-battery-track'), null);
+  assert.deepEqual([...hero.querySelectorAll('.ms-facts dt')].map((node) => node.textContent), ['连接方式', '电量', 'MAC / 序列号', '固件版本']);
+  assert.match(hero.textContent, /USB/);
+  assert.match(hero.textContent, /ff:49:05:6f:e9:ff/);
+  assert.match(hero.textContent, /1\.1\.1\.9/);
   assert.ok(container.querySelector('img.ms-device-photo'));
   assert.deepEqual(imageCalls, ['1044']);
   assert.equal(container.querySelectorAll('.ms-device-switch button').length, 0);
