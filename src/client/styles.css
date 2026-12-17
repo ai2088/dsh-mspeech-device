@@ -1,9 +1,15 @@
 .ms-root {
   width: 100%;
   max-width: 920px;
+  height: 100%;
+  max-height: 100vh;
   margin: 0 auto;
   padding: 6px 0 36px;
   box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   color: var(--dsw-alias-label-primary);
   font-family: inherit;
   font-size: 13px;
@@ -765,4 +771,86 @@
   .ms-instant-row {
     justify-content: flex-start;
   }
+}
+
+
+/* Compact device facts after moving current DPI/polling into their own cards. */
+.ms-hero-facts {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dsw-alias-border-l1);
+}
+
+.ms-battery-fact {
+  flex: 1 1 210px;
+  min-width: 0;
+  max-width: 330px;
+}
+
+.ms-fact-label {
+  display: block;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ms-battery-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ms-battery-line strong {
+  color: var(--dsw-alias-label-primary);
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ms-battery-voltage {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ms-battery-track {
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+.ms-battery-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dsw-alias-brand-primary);
+  transition: width 200ms ease;
+}
+
+.ms-battery-fill.is-low {
+  background: var(--dsw-alias-state-warn-primary);
+}
+
+.ms-firmware-fact {
+  flex: 0 1 auto;
+  min-width: 120px;
+}
+
+.ms-firmware-fact strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }

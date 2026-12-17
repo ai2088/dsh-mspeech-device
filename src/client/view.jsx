@@ -7,17 +7,6 @@ import styles from './styles.css';
 const MAX_U32 = 0xffffffff;
 const MODELS = catalog.models;
 const imageCache = new Map();
-const ACTION_KEYS = {
-  refresh: 'actionRefresh',
-  request_work_mode: 'actionWorkMode',
-  set_dpi: 'actionDpi',
-  set_polling_rate: 'actionPolling',
-  set_sleep_time: 'actionSleep',
-  set_light: 'actionLight',
-  set_backlight: 'actionBacklight',
-  set_led_intensity: 'actionLedIntensity',
-};
-
 function useLocaleInfo(locale) {
   const snapshot = useSyncExternalStore(
     (listener) => locale.subscribe(listener),
@@ -173,14 +162,29 @@ function Notice({ notice }) {
   );
 }
 
+function batteryPercentText(device, t) {
+  const value = Number(device.batteryPercent);
+  if (device.batteryPercent === null || device.batteryPercent === undefined || !Number.isFinite(value)) return '—';
+  if (value >= 120) return t('charging');
+  return `${Math.round(value * 10) / 10}%`;
+}
+
+function isLowBattery(device) {
+  if (device.lowBattery === true) return true;
+  const value = Number(device.batteryPercent);
+  return Number.isFinite(value) && value >= 0 && value < 120 && value <= 20;
+}
+
 function DeviceHero({ device, entry, t, language, image }) {
   const title = deviceTitle(device, entry, t, language);
-  const metrics = [
-    [t('battery'), batteryLabel(device.batteryMillivolts)],
-    [t('firmware'), device.firmwareVersion ?? '—'],
-    [t('currentDpi'), currentDpiText(device, entry, language)],
-    [t('currentPolling'), device.pollingRate == null ? '—' : `${device.pollingRate} Hz`],
-  ];
+  const percent = Number(device.batteryPercent);
+  const hasPercent = device.batteryPercent !== null && device.batteryPercent !== undefined && Number.isFinite(percent);
+  const low = isLowBattery(device);
+  const percentText = batteryPercentText(device, t);
+  const percentWidth = hasPercent ? Math.max(0, Math.min(100, percent >= 120 ? 100 : percent)) : 0;
+  const voltage = typeof device.batteryMillivolts === 'number' && Number.isFinite(device.batteryMillivolts)
+    ? batteryLabel(device.batteryMillivolts)
+    : null;
 
   return (
     <section className="ms-card ms-hero">
@@ -193,18 +197,26 @@ function DeviceHero({ device, entry, t, language, image }) {
         <span className="ms-overline">{t('deviceDetail')}</span>
         <h3 className="ms-device-title">{title}</h3>
         <p className="ms-device-meta">
-          {t('model')} {device.model ?? '—'} · {connectionLabel(device, t)}
+          {connectionLabel(device, t)}
           {device.mac ? ` · MAC ${device.mac}` : ''}
         </p>
-        {device.lowBattery ? <span className="ms-warn-pill">{t('lowBattery')}</span> : null}
-        <dl className="ms-stats">
-          {metrics.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+        {low ? <span className="ms-warn-pill">{t('lowBattery')}</span> : null}
+        <div className="ms-hero-facts">
+          <div className="ms-battery-fact">
+            <span className="ms-fact-label">{t('battery')}</span>
+            <div className="ms-battery-line">
+              <strong>{percentText}</strong>
+              {voltage ? <span className="ms-battery-voltage">{voltage}</span> : null}
             </div>
-          ))}
-        </dl>
+            <div className="ms-battery-track" role="img" aria-label={`${t('battery')} ${percentText}`}>
+              <span className={`ms-battery-fill${low ? ' is-low' : ''}`} style={{ width: `${percentWidth}%` }} />
+            </div>
+          </div>
+          <div className="ms-firmware-fact">
+            <span className="ms-fact-label">{t('firmware')}</span>
+            <strong>{device.firmwareVersion ?? '—'}</strong>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -544,50 +556,6 @@ function LightCard({ t, language, device, entry, onRun, busyAction }) {
   );
 }
 
-function describeWrite(entry, deviceEntry, language, t) {
-  if (entry.action === 'set_light') {
-    const effect = entry.ledType === 0
-      ? { label: { zh: t('modeOff'), en: t('modeOff') } }
-      : deviceEntry?.light?.effects.find((option) => option.value === entry.ledType);
-    const brightness = deviceEntry?.light?.brightness.find((option) => option.value === entry.brightness);
-    return [effect ? pickLabel(effect.label, language) : `ledType ${entry.ledType}`,
-      brightness ? pickLabel(brightness.label, language) : null].filter(Boolean).join(' · ');
-  }
-  if (entry.action === 'set_dpi' && deviceEntry?.dpi && deviceEntry.dpi.multiLevel === false) {
-    const option = deviceEntry.dpi.options.find((candidate) => candidate.value === entry.value);
-    return option ? pickLabel(option.label, language) : String(entry.value ?? '—');
-  }
-  if (entry.action === 'set_backlight' || entry.action === 'set_led_intensity') {
-    return `${entry.index ?? '—'} → ${entry.value ?? '—'}`;
-  }
-  return entry.value === undefined ? '' : String(entry.value);
-}
-
-function RecentWrites({ entries, deviceEntry, language, t }) {
-  if (!entries || entries.length === 0) return null;
-  return (
-    <section className="ms-card ms-recent">
-      <h3>{t('recentWrites')}</h3>
-      <ul>
-        {entries.slice().reverse().map((entry, index) => {
-          const label = ACTION_KEYS[entry.action] ? t(ACTION_KEYS[entry.action]) : entry.action;
-          const detail = describeWrite(entry, deviceEntry, language, t);
-          const time = new Date(entry.at);
-          const stamp = Number.isNaN(time.getTime()) ? '' : time.toLocaleString([], {
-            month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit',
-          });
-          return (
-            <li key={`${entry.at}-${entry.action}-${index}`}>
-              <span><strong>{label}</strong>{detail ? ` · ${detail}` : ''}</span>
-              <time dateTime={entry.at}>{stamp}</time>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
 export function MspeechSettings(props) {
   return <MspeechView {...props} standalone={false} />;
 }
@@ -688,7 +656,6 @@ function MspeechView({ controller, locale, api, standalone = false }) {
     badgeLabel = t('serviceClosed');
   }
 
-  const recentWrites = (data?.recentWrites ?? []).filter((item) => !device || item.key === device.key);
 
   return (
     <div ref={rootRef} className={`ms-root${standalone ? ' ms-root-panel' : ''}`}>
@@ -743,10 +710,6 @@ function MspeechView({ controller, locale, api, standalone = false }) {
 
       {data && data.lifecycle === 'active' && devices.length > 0 ? (
         <>
-          <div className="ms-instant-row">
-            <span className="ms-instant-pill">{t('instantHint')}</span>
-          </div>
-
           {devices.length > 1 ? (
             <div className="ms-device-switch" role="group" aria-label={t('devicePicker')}>
               {devices.map((candidate) => {
@@ -799,8 +762,6 @@ function MspeechView({ controller, locale, api, standalone = false }) {
               <p>{t('noVisualControls')}</p>
             </section>
           ) : null}
-
-          <RecentWrites entries={recentWrites} deviceEntry={entry} language={language} t={t} />
 
           <footer className="ms-footer">
             <span>

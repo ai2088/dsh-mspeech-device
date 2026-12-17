@@ -120,6 +120,7 @@ Windows 的 `mspeech_device.dll`、`libusb-1.0.dll`、`vcruntime140*.dll` 从 As
 7. **Host UI Remote**：`node scripts/test-ui-remote.mjs` 覆盖 `enter/state/invoke/leave` 租约、state 不续租时不会复活已过期租约、action 映射与 Zod 校验、`set_light` 参数、`image('1044')` 返回 PNG data URL、写操作异常时 operation owner 的清理；`node --check dist/client.js` 通过，构建后的 bundle 暴露 `apply`/`inject`。
 8. **macOS 卸载观察**：在独立测试里，`dlclose` 返回成功，`handleHeld`/`libraryLoaded` 都变 false，`lastClose.ok=true`、`handleReleased=true`，但 `libraryMapped=true`（`dlopen(RTLD_NOLOAD)` 仍能找到镜像）且 `lastClose.fullyUnloaded=false`；多次 open/close 仍成功。镜像为何仍可见（平台 dyld 行为、内部其它引用等）未定位；`stillLoaded` / `fullyUnloaded` 只报告这一事实，不能据此断言引用计数为零。Windows 的运行时行为未在真机验证。
 9. **connect 边界（AM50 BLE）**：在 DSH 工具中先 `disconnect(device=会话 key)` 成功，`list` 返回 0 台；立即用同一 key 调用 `connect` 得到 SDK `-22 MSPEECH_ERR_DEVICE_KEY_NOT_FOUND`。禁用再启用插件后自动扫描重新连接。因此工具、README 和错误提示不再把 `connect` 描述成任意已知 key 都能重新发现设备；`connect` 仅对管理器仍跟踪的 key 有意义。切出设备页面再重新进入现在也会释放句柄并重新扫描。
+10. **0.3.1 详情布局与电量**：真实 DSH 窗口（Orca AX/截图）显示 AM30(9c:41) 的新详情：`USB · MAC ff:49:05:36:9c:41`、电量 `93.7%` / `3.97 V` 与电量条、固件 `1.2.0.7`；型号、当前 DPI、当前回报率不再出现在详情区；最近写入模块和右上角“选择即可生效”提示已移除。固定档位 DPI 显示 7 个按钮且 1600 档为选中状态。电量值来自新增 `batteryPercent` 字段，与 MD-FastAPI 的 1042/其他型号测试样例一致；`scripts/test-battery.mjs` 通过。
 
 ## 6. DSH 桌面端界面与设备目录
 
@@ -131,9 +132,11 @@ Windows 的 `mspeech_device.dll`、`libusb-1.0.dll`、`vcruntime140*.dll` 从 As
 - 租约模型：客户端 `useActivateWhileVisible` 同时监听 `IntersectionObserver` 与 `visibilitychange`，只有设备页面真正显示时才 `activate()`（共享控制器按可见视图引用计数）。`activate` 发 `enter` 获取 Host lease；`state()` 每次续租（每 2 秒）；页面卸载/隐藏/切出时 `deactivate` 发 `leave`。Host 用 `uiLeases` 记录 owner `ui:<leaseId>`，15 秒 TTL、每 3 秒清理；`DeviceService.acquire/release` 维护 owner 集合，最后一个 owner 释放才 `dispose()`。工具除 `status` 外每次调用 acquire 一个 `tool:<uuid>` owner、finally release；`status` 不获取句柄。
 - 设备目录：`scripts/build-device-catalog.mjs` 从 Assistant5 `docs/permission` 的 69 个 JSON 生成 `lib/device-catalog.json` 并复制每个型号 `device_images` 顺序中第一个本地可用的官方图片到 `assets/devices/<model>/`。只保留 name（zh/en）、category/template、image、dpi、polling、light；删去 `functions`、`device_keys`、`supported_features` 等。`image(model)` 由 Host 按需读取并以 data URL 返回，Client 只缓存当前页面的模型图，不把 7.7 MB 图片打进 bundle。
 - DPI 能力按目录区分：`multi_level:true`（1044/1042/1031/1047/1049）显示“可自定义”，预设/自定义值都直接写 DPI 值；`multi_level:false` 显示“固定档位”，按钮标签是 DPI（如 1200），发送的是配置 `api_value` 索引（AM30 的 2000→3）。无 `device_dpi` 的型号不显示 DPI 卡。回报率按 `device_polling_rate` 的 usb/ble/cable 与当前连接选择选项；模板 2 灯光按 `device_light.effect/colors/brightness` 生成选项，额外提供 0=关闭；其他模板（T8 背光、M520 索引色等）不显示错误控件。未知型号不显示预设/灯光控件，只显示设备实时信息和工具提示。
-- 即时设置：所有离散控件点击后直接 `invoke`，没有 Apply 按钮；自定义 DPI 输入按 Enter 或移出输入卡后提交；写入期间禁用控件并显示“应用中…”，失败时回滚该控件的乐观选择。成功/失败用顶部 banner 和 `recentWrites` 反馈。Controller 仍只接受单飞 invoke；新数据到达时仅在用户未编辑自定义 DPI 草稿的情况下同步输入框。
-- 设备详情布局：`DeviceHero` 用两栏卡片（移动端单列）展示 218px 产品图 lightbox、`设备详情` overline、真实名称 `名称(末两段 MAC)`、型号/连接/MAC、电量/固件/当前 DPI/当前回报率；设备切换按钮使用同一真实名称。`isSettableDevice` 过滤 `deviceType=dongle` 接收器条目并隐藏识别中的空条目；初始选择优先第一个有控件的设备，防止先落到 T8 这类无控件的键盘。
-- Client 源在 `src/client/`：`view.jsx`（DeviceHero/DPI/回报率/灯光/最近写入）、`controller.js`（可见性激活、enter/state/invoke/leave、busy guard、错误状态）、`i18n.js`（`zh`/`en` 字典）、`icon.jsx`。`dist/client.js` 已预构建并随包发布，普通用户无需 `npm install` 或构建。
+- 即时设置：所有离散控件点击后直接 `invoke`，没有 Apply 按钮；自定义 DPI 输入按 Enter 或移出输入卡后提交；写入期间禁用控件并显示“应用中…”，失败时回滚该控件的乐观选择。成功/失败只用顶部 banner 反馈；页面不显示最近写入模块，也不显示右上角“选择即可生效”提示。Controller 仍只接受单飞 invoke；新数据到达时仅在用户未编辑自定义 DPI 草稿的情况下同步输入框。
+- 设备详情布局：`DeviceHero` 用两栏卡片（移动端单列）展示 218px 产品图 lightbox、`设备详情` overline、真实名称 `名称(末两段 MAC)`、连接方式/MAC、电量百分比与电压、固件。型号、当前 DPI 和当前回报率不再在设备详情区重复展示（它们在各自设置卡中显示）。电量使用分段进度条，低电量用 warning token。`isSettableDevice` 过滤 `deviceType=dongle` 接收器条目并隐藏识别中的空条目；初始选择优先第一个有控件的设备，防止先落到 T8 这类无控件的键盘。
+- 滚动：`.ms-root` 使用 `height:100%; max-height:100vh; overflow-y:auto`，因此主面板/设置页在窗口较小时由页面自身滚动（对应参考插件 `dsh-mouse-panel { height:100%; overflow:hidden auto; }` 的做法），不再被宿主裁切。
+- 电量百分比：`lib/battery.js` 移植 MD-FastAPI `api/v5/app/config/tools.py::get_battery_level` 的规则：AM60（1042）22 点 LUT；干电池型号列表（M110/1001/1004/1007/1008/1010/1040/1038/1041/1027/1030/1039）；键盘（3007/3009）；特殊鼠标（1031/1044）；其余使用标准曲线；5000 mV 充电中按接口约定返回 120，UI 显示“充电中”。`summarizeDevice` 输出 `batteryPercent`，`lowBattery` 按 ≤20% 计算。测试 `scripts/test-battery.mjs` 对齐 MD-FastAPI 的 22 点锚点、插值、钳位、充电/无效值及其他型号类别。
+- Client 源在 `src/client/`：`view.jsx`（DeviceHero/DPI/回报率/灯光）、`controller.js`（可见性激活、enter/state/invoke/leave、busy guard、错误状态）、`i18n.js`（`zh`/`en` 字典）、`icon.jsx`。`dist/client.js` 已预构建并随包发布，普通用户无需 `npm install` 或构建。
 
 ## 7. 尚未验证 / 边界
 
@@ -141,5 +144,5 @@ Windows 的 `mspeech_device.dll`、`libusb-1.0.dll`、`vcruntime140*.dll` 从 As
 - macOS x86_64 运行期（addon 已是 universal，设备 dylib 为 x86_64 thin，未在 Intel 进程执行）。
 - SHOWCOME/PK200 等真机设备；T8 背光、M520 索引色、语音灯光/离线灯、LED 亮度的可视化控制尚未进入界面（仍由工具参数处理）。
 - `set_dpi` 之后同连接快照不更新的 AM50 延迟是设备/SDK 行为，不是本桥的缓存；可重新连接验证。
-- **真实 UI 点击写入仍未完成端到端验证**：Orca 后台 AX 元素点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击因窗口处于另一 Stage Manager 舞台被拒绝；`ui.invokeRequests` 仍为 0。`state()` 轮询、`enter/leave` 租约与页面切换已在真实页面验证；`invoke` 的 Host 映射由 `test-ui-remote.mjs` 覆盖，React 控件到 `controller.invoke` 的调用链由 `test-ui.mjs` 覆盖。真实窗口的视觉检查为 1280x820 暗色主题截图（Orca）；窄窗口、浅色主题和滚动到灯光卡底部尚未截图检查。
+- **真实 UI 点击写入仍未完成端到端验证**：Orca 后台 AX 元素点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击因窗口处于另一 Stage Manager 舞台被拒绝；`ui.invokeRequests` 仍为 0。`state()` 轮询、`enter/leave` 租约与页面切换已在真实页面验证；`invoke` 的 Host 映射由 `test-ui-remote.mjs` 覆盖，React 控件到 `controller.invoke` 的调用链由 `test-ui.mjs` 覆盖。真实窗口的视觉检查为 1718x987 暗色主题截图（Orca，0.3.1 详情布局）；`.ms-root` 已加独立滚动样式，但更小窗口、浅色主题和滚动到灯光卡底部尚未截图验证。
 - DSH 插件详情页的图标/预览未在当前界面另行截图；已核对 locale 和 SVG 语法。

@@ -32,7 +32,7 @@ dsh plugin --profile <profile> add github:ai2088/dsh-mspeech-device#<commit-sha>
 在仓库目录执行 `npm pack` 生成一个自包含的 `.tgz`，把它发给对方后在 **添加插件** 中填入绝对路径；或使用：
 
 ```sh
-dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.3.0.tgz
+dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.3.1.tgz
 ```
 
 压缩包已包含原生桥与设备动态库，**无需**安装 Node、Rust，也无需运行构建脚本。
@@ -65,12 +65,13 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 
 ### 设备详情与即时设置
 
-- 设备详情区展示官方设备图片、真实名称、型号、连接方式、MAC、电量、固件、当前 DPI 和当前回报率。真实名称来自 Assistant5 的 permission 配置，格式为 `型号名(MAC 末两段)`，例如 `AM50 Pro(e9:ff)`；多设备时用同一格式的按钮切换。UI 会过滤 USB 接收器条目本身，只列可设置的设备。
+- 设备详情区展示官方设备图片、真实名称、连接方式、MAC、电量百分比与电压、固件。真实名称来自 Assistant5 的 permission 配置，格式为 `型号名(MAC 末两段)`，例如 `AM50 Pro(e9:ff)`；多设备时用同一格式的按钮切换。UI 会过滤 USB 接收器条目本身，只列可设置的设备。型号、当前 DPI 和当前回报率不在设备详情区重复展示，它们分别在 DPI / 回报率设置卡中呈现。
+- 电量百分比按 MD-FastAPI `get_device_battery_level` 的规则计算：AM60（1042）使用 22 点实测放电 LUT 线性插值；干电池、键盘、特殊鼠标和标准设备使用各自的分段曲线；5000 mV 的充电中虚拟值返回 120，界面显示“充电中”。`mspeech_device` 的 `list` / `get` summary 也返回 `batteryPercent`（`batteryMillivolts` 保留）。
 - **DPI**：按 permission 的 `device_dpi` 区分两种设备。`multi_level:true`（AM50 Pro、AM60、AM50 Ultra 等 5 个型号）标为“可自定义”，可点击预设或输入自定义整数；`multi_level:false`（AM30、M610、M211 等）标为“固定档位”，只显示配置档位，点击显示 DPI 标签但写入 `api_value` 索引（例如 AM30 的 `2000` 档写入 `3`）。没有 `device_dpi` 的键盘/领麦不显示 DPI 控件。
 - **回报率**：按 permission 的 `device_polling_rate` 和当前连接方式（USB / BLE / 有线）显示该型号支持的档位，点击立即写入；没有配置时不显示该卡。
 - **灯光**：当前按 permission 中模板 2 的 RGB 灯光配置开放：灯效（关闭 + 配置的 effect 选项）、颜色（配置的 `colors` 选项，呼吸模式有第二色）、有 `brightness` 配置的型号显示亮度档位。T8 的 RGB 背光、M520 的 0..5 索引颜色等仍由 `mspeech_device` 工具处理；没有可视化能力的型号不会显示错误的灯光控件。
 - **立即生效**：没有“应用 / 应用灯光”按钮。点击 DPI 档位、回报率、灯效、颜色或亮度会立即调用同一个 Host `DeviceService` 写入；自定义 DPI 输入按 Enter 生效（移出输入框且焦点不在当前卡片时也会生效）。写入中控件会临时禁用；失败时撤销该控件的乐观选择并显示错误。
-- 顶部有状态徽标、刷新按钮和“选择即可生效”的提示；页尾显示频道、SDK 版本、最近写入与读数缓存提示。
+- 顶部有状态徽标和刷新按钮；页尾显示频道、SDK 版本和读数缓存提示。页面使用自身滚动容器，窗口高度不足时可以滚动查看全部设置；不显示最近写入模块。
 
 页面数据来自随插件提交的 `lib/device-catalog.json` 和 `assets/devices/`：这是从 Assistant5 `docs/permission` 的 69 个权限包提取的简化目录，移除了 `functions`、`device_keys`、`supported_features` 等大部分字段，只保留名称、分类/模板、图片、DPI、回报率与模板 2 灯光选项。每个型号保留配置 `device_images` 顺序中第一个可用的官方 PNG（67 个有本地图片；`3018`、`ai_std` 没有本地图片，显示占位图）。图片由 Host `image(model)` Remote 按需以 data URL 返回，不打包进 JS bundle。重新生成目录：`node scripts/build-device-catalog.mjs /path/to/Assistant5/docs/permission`。
 
@@ -135,6 +136,8 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 
 `set_light` 的 `colors` 格式为 `[[r,g,b], ...]`；单色默认青色，呼吸默认青/红。`brightness` 支持 0/1/2，分别按 Assistant5 的规则缩放为 1/3、2/3、不缩放。`ledType=3` 最多接受 2 组颜色。
 
+`list` / `get` 的设备 summary 包含 `batteryPercent`（按上述 MD-FastAPI 规则计算，充电中为 120）和 `batteryMillivolts`。`lowBattery` 现在按百分比 ≤20 判断。
+
 ### 行为说明
 
 - **写入后快照可能滞后**：AM50 BLE 上写入 DPI 后，同连接内 `get` 可能仍读到旧缓存；断开并重连后 SDK 会读到新值。写入结果里的 `note` 与 `status.recentWrites` 用于提示/追踪。不要仅凭同连接内的旧快照判定写入失败。
@@ -160,7 +163,8 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - 早期版本在 AM50 Pro（1044，BLE，`mspeech` 频道）上验证了 `list` / `get`、DPI 写入 1600 后重连读回、恢复 2100、`stop/destroy` 返回 0 与句柄释放。
 - **0.3.0 按需打开**：插件禁用再启用后、设备页面未打开时，`status` 为 `lifecycle=inactive`、`addonPath=null`、`error=null`、`ui.activeLeases=0`、`stateRequests=0`；调用 `mspeech_device list` 后立即变回 `closed`、`loaded=false`、`handleHeld=false`、`lastClose.ok=true`、`activeLeases=0`，证明工具只临时持有句柄。
 - **0.3.0 页面租约**：真实 DSH 窗口的 Orca 截图/AX 树确认标题“马道智能设备”、`已连接 3 台`、`AM60(ed:95)` / `AM30(9c:41)` / `T8 星火版(be:54)`、AM60 官方产品图、设备详情字段、可自定义 DPI、回报率与灯光卡片。页面显示期间 `status` 为 `lifecycle=active`、`activeLeases=1`、`stateRequests` 持续增长；切到会话后立即变为 `closed`、`handleHeld=false`、`loaded=false`、`activeLeases=0`、`stateRequests` 停止增长；再打开页面又变为 `active` 并重新扫描。
-- `npm test` 通过：简化目录（69 型号/67 图/50 DPI/12 回报率/12 灯光）、工具逻辑、Host UI Remote 租约与图片 RPC、jsdom React 界面测试（真实名称、图片、即时 DPI/回报率/灯光写入、固定档位写入索引、失败回滚、自动选中与中英文）。
+- **0.3.1 设备详情与电量**：真实 DSH 窗口确认 AM30(9c:41) 的详情只显示连接方式/MAC、电量 `93.7%` + `3.97 V`（与 MD-FastAPI 规则一致）、固件 `1.2.0.7` 和电量条；不再显示型号、当前 DPI/当前回报率；最近写入模块与右上角“选择即可生效”提示已移除。当前窗口高度 1718×987 时全部设置可见。
+- `npm test` 通过：MD-FastAPI 电量曲线（AM60 22 点 LUT、干电池/键盘/特殊鼠标/标准，含 summary 集成）、简化目录（69 型号/67 图/50 DPI/12 回报率/12 灯光）、工具逻辑、Host UI Remote 租约与图片 RPC、jsdom React 界面测试（真实名称、图片、电量、即时 DPI/回报率/灯光写入、固定档位写入索引、失败回滚、自动选中与中英文）。
 - 已核对 `dist/client.js` 语法和 `window.__ModuleLoader__.load` 注册导出。
 
 尚未验证：
@@ -168,7 +172,7 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - Windows x64、macOS x64 运行期；
 - SHOWCOME/PK200 等真机设备；T8 背光、M520 索引色、语音灯/离线灯/LED 亮度的可视化控制（仍通过工具参数）；
 - **真实 UI 点击触发的 `invoke`**：Orca 后台 AX 点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击被另一 Stage Manager 舞台拒绝，`ui.invokeRequests` 仍为 0。真实页面已确认 `enter/state/leave` 和租约切换；`invoke` 的 Host 映射与 React 控件调用链由自动化测试覆盖；
-- 窄窗口、浅色主题以及滚动到灯光卡底部未截图检查；真实 1280×820 暗色窗口截图已确认设备详情、产品图和卡片布局；
+- 窄窗口、浅色主题以及滚动到灯光卡底部未截图检查；已为页面根容器添加 `height:100%; max-height:100vh; overflow-y:auto` 的独立滚动样式，但更小窗口下的实际滚动尚未截图验证；真实 1718×987 暗色窗口截图已确认设备详情、产品图、电量和卡片布局；
 - `set_light` / `set_backlight` / `set_led_intensity` 的真机写入效果（参数语义与 Assistant5 映射有单元测试）。
 
 ## 开发
@@ -188,6 +192,7 @@ node scripts/test-addon.mjs --channel mspeech --wait 4000
 ```text
 index.js                   Host 插件入口与生命周期
 lib/service.js             设备服务、配置校验、工具调用逻辑
+lib/battery.js             MD-FastAPI 电量百分比规则（LUT/分段曲线）
 lib/tool.js                mspeech_device 工具定义
 lib/ui-protocol.js         UI Remote 描述符、参数校验与 Typert 注册
 lib/ui-remote.js           Host UI Remote：enter/state/invoke/leave/image 与租约
@@ -196,6 +201,7 @@ assets/devices/            设备详情页使用的官方产品图（每个型�
 src/client/               React 界面源码：侧边栏面板、设置页和状态控制器
 dist/client.js            预构建的 Client bundle（由 npm run build 生成）
 scripts/build-device-catalog.mjs  permission → 简化目录/图片 生成器
+scripts/test-battery.mjs   电量曲线与 summary 集成测试
 native/src/addon.cpp       Node-API 原生桥（动态加载设备库）
 addon/                     已编译的 macOS/Windows 原生桥
 native/showcome/           设备动态库及运行时依赖

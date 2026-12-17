@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-mspeech-device",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "description": "Control MSpeech/SHOWCOME devices with the MSpeechDriver-rs native device library.",
@@ -62,7 +62,7 @@
   "scripts": {
     "build": "node scripts/build-client.mjs",
     "build:client": "node scripts/build-client.mjs",
-    "test": "node scripts/test-device-catalog.mjs && node scripts/test-tool-logic.mjs && node scripts/test-ui-remote.mjs && node scripts/test-ui.mjs",
+    "test": "node scripts/test-battery.mjs && node scripts/test-device-catalog.mjs && node scripts/test-tool-logic.mjs && node scripts/test-ui-remote.mjs && node scripts/test-ui.mjs",
     "test:ui": "node scripts/test-ui-remote.mjs && node scripts/test-ui.mjs"
   }
 }

@@ -35,6 +35,7 @@ const am50 = {
   dpi: 2100,
   pollingRate: 125,
   batteryMillivolts: 3724,
+  batteryPercent: 38,
   firmwareVersion: '1.1.1.9',
   lightEffect: 3,
   lightColor: [0, 255, 255],
@@ -177,7 +178,12 @@ try {
   assert.match(container.textContent, /马道智能设备/);
   assert.match(container.textContent, /AM50 Pro\(e9:ff\)/);
   assert.match(container.textContent, /3\.72 V/);
-  assert.match(container.textContent, /选择即可生效/);
+  assert.match(container.textContent, /38%/);
+  assert.ok(container.querySelector('.ms-battery-track'));
+  assert.equal(container.querySelector('.ms-instant-row'), null);
+  assert.equal(container.querySelector('.ms-recent'), null);
+  const hero = container.querySelector('.ms-hero');
+  assert.doesNotMatch(hero.textContent, /型号|当前 DPI|当前回报率/);
   assert.ok(container.querySelector('img.ms-device-photo'));
   assert.deepEqual(imageCalls, ['1044']);
   assert.equal(container.querySelectorAll('.ms-device-switch button').length, 0);
@@ -249,6 +255,7 @@ try {
   const am30 = {
     ...am50, key: 'dev-1012', model: '1012', mac: 'ff:49:05:36:9c:41',
     dpi: 1, pollingRate: 125, lightEffect: 0, lightColor: [0, 0, 0], lightBrightness: 170,
+    batteryMillivolts: 3980, batteryPercent: 94,
   };
   await act(async () => { publishDevices([am30, dongle]); await settle(); });
   assert.match(container.textContent, /AM30\(9c:41\)/);
@@ -265,9 +272,12 @@ try {
   const am60 = {
     ...am50, key: 'dev-1042', model: '1042', mac: 'ff:49:05:8f:ed:95',
     dpi: 1600, pollingRate: 1000, lightEffect: 1, lightColor: [255, 0, 255], lightBrightness: 255,
+    batteryMillivolts: 4079, batteryPercent: 96,
   };
   await act(async () => { publishDevices([am60, dongle]); await settle(); });
   assert.match(container.textContent, /AM60\(ed:95\)/);
+  assert.doesNotMatch(container.querySelector('.ms-hero').textContent, /1042/);
+  assert.match(container.querySelector('.ms-hero').textContent, /96%/);
   const dpiAm60 = section('DPI');
   assert.match(dpiAm60.textContent, /可自定义/);
   assert.equal(dpiAm60.querySelectorAll('.ms-chip').length, 4);
@@ -279,7 +289,7 @@ try {
   const t8 = {
     ...am50, key: 'dev-3007', model: '3007', mac: 'ff:49:05:21:be:54',
     deviceType: 'keyboard', dpi: null, pollingRate: null, lightEffect: 5,
-    lightColor: null, lightBrightness: 255,
+    lightColor: null, lightBrightness: 255, batteryMillivolts: 4252, batteryPercent: 100,
   };
   await act(async () => { publishDevices([], { recentWrites: [] }); await settle(); });
   assert.match(container.textContent, /没有就绪的设备/);
@@ -290,7 +300,8 @@ try {
   // Device title is localized from the catalog.
   await act(async () => { setLanguage('en'); });
   assert.match(container.textContent, /AM60\(ed:95\)/);
-  assert.match(container.textContent, /Changes apply immediately/);
+  assert.match(container.textContent, /View your devices/);
+  assert.equal(container.querySelector('.ms-instant-row'), null);
   const wired = { ...am60, key: 'wired', model: '1016', dpi: 0, pollingRate: null, lightEffect: null };
   await act(async () => { publishDevices([wired, dongle]); await settle(); });
   assert.match(container.textContent, /M211 Wired\(ed:95\)/);
