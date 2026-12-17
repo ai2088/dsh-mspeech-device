@@ -1,0 +1,4238 @@
+{
+  "schema": 1,
+  "source": "Assistant5/docs/permission",
+  "models": {
+    "34": {
+      "name": {
+        "zh": "Std",
+        "en": "Std"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/34/black.png",
+      "scanName": "iFLYMouse",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1300",
+              "en": "1300"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 2
+      }
+    },
+    "35": {
+      "name": {
+        "zh": "Pro",
+        "en": "Pro"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/35/black.png",
+      "scanName": "iFLYMouse Pro",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "36": {
+      "name": {
+        "zh": "Lite",
+        "en": "Lite"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/36/black.png",
+      "scanName": "iFLYMouse Lite",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1300",
+              "en": "1300"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 2
+      }
+    },
+    "37": {
+      "name": {
+        "zh": "M210",
+        "en": "M210"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/37/black.png",
+      "scanName": "M210",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "38": {
+      "name": {
+        "zh": "M211",
+        "en": "M211"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/38/black.png",
+      "scanName": "M211",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "49": {
+      "name": {
+        "zh": "K710",
+        "en": "K710"
+      },
+      "category": "keyboard",
+      "template": 10,
+      "image": "assets/devices/49/49.png",
+      "scanName": "iFLY KD101"
+    },
+    "1001": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1001/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1002": {
+      "name": {
+        "zh": "M520 Pro",
+        "en": "M520 Pro"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1002/pink.png",
+      "scanName": "M520",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1003": {
+      "name": {
+        "zh": "M610",
+        "en": "M610"
+      },
+      "category": "mouse",
+      "template": 1,
+      "image": "assets/devices/1003/white.png",
+      "scanName": "M610",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1004": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1004/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1005": {
+      "name": {
+        "zh": "M610",
+        "en": "M610"
+      },
+      "category": "mouse",
+      "template": 1,
+      "image": "assets/devices/1005/white.png",
+      "scanName": "M610PRO",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1007": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1007/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1008": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1008/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1009": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1009/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1010": {
+      "name": {
+        "zh": "M111",
+        "en": "M111"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1010/white.png",
+      "scanName": "M111",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1011": {
+      "name": {
+        "zh": "G50",
+        "en": "G50"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1011/black.png",
+      "scanName": "G50",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1012": {
+      "name": {
+        "zh": "AM30",
+        "en": "AM30"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1012/white.png",
+      "scanName": "AM30",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1014": {
+      "name": {
+        "zh": "M320",
+        "en": "M320"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1014/white.png",
+      "scanName": "M320",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1016": {
+      "name": {
+        "zh": "M211 有线版",
+        "en": "M211 Wired"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1016/black.png",
+      "scanName": "M211",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1018": {
+      "name": {
+        "zh": "飞鼠星火版",
+        "en": "iFlyMouse Spark"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1018/white.png",
+      "scanName": "FeiShu_S",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1020": {
+      "name": {
+        "zh": "M211X",
+        "en": "M211X"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1020/white.png",
+      "scanName": "M211X",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1021": {
+      "name": {
+        "zh": "M610 星火版",
+        "en": "M610 Spark"
+      },
+      "category": "mouse",
+      "template": 1,
+      "image": "assets/devices/1021/white.png",
+      "scanName": "M610 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1022": {
+      "name": {
+        "zh": "M210X",
+        "en": "M210X"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1022/white.png",
+      "scanName": "M210X",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1023": {
+      "name": {
+        "zh": "AM50",
+        "en": "AM50"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1023/white.png",
+      "scanName": "AM50",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1025": {
+      "name": {
+        "zh": "M610 星火版",
+        "en": "M610 Spark"
+      },
+      "category": "mouse",
+      "template": 1,
+      "image": "assets/devices/1025/white.png",
+      "scanName": "M610 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1027": {
+      "name": {
+        "zh": "M110T",
+        "en": "M110T"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1027/black.png",
+      "scanName": "M110T",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1028": {
+      "name": {
+        "zh": "AM50",
+        "en": "AM50"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1028/white.png",
+      "scanName": "AM50",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1029": {
+      "name": {
+        "zh": "M320 星火版",
+        "en": "M320 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1029/black.png",
+      "scanName": "M320 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1030": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1030/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1031": {
+      "name": {
+        "zh": "AM50 Ultra",
+        "en": "AM50 Ultra"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1031/black.png",
+      "scanName": "AM50 Ultra",
+      "dpi": {
+        "multiLevel": true,
+        "options": [
+          {
+            "value": 800,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1200,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1600,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3200,
+            "label": {
+              "zh": "3200",
+              "en": "3200"
+            }
+          }
+        ],
+        "default": 1200
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4000,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "弱",
+              "en": "Low"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "正常",
+              "en": "Normal"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "强",
+              "en": "High"
+            }
+          }
+        ]
+      }
+    },
+    "1032": {
+      "name": {
+        "zh": "AM50",
+        "en": "AM50"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1032/black.png",
+      "scanName": "AM50",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1033": {
+      "name": {
+        "zh": "M520 星火版",
+        "en": "M520 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1033/pink.png",
+      "scanName": "M520 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1035": {
+      "name": {
+        "zh": "M610 Pro 星火版",
+        "en": "M610 Pro Spark"
+      },
+      "category": "mouse",
+      "template": 1,
+      "image": "assets/devices/1035/white.png",
+      "scanName": "M610Pro",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ],
+        "default": 1
+      }
+    },
+    "1036": {
+      "name": {
+        "zh": "M211 星火版",
+        "en": "M211 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1036/black.png",
+      "scanName": "M211 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1037": {
+      "name": {
+        "zh": "AM10",
+        "en": "AM10"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1037/black.png",
+      "scanName": "AM10",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1038": {
+      "name": {
+        "zh": "M111 星火版",
+        "en": "M111 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1038/white.png",
+      "scanName": "M111 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1039": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1039/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1040": {
+      "name": {
+        "zh": "M111",
+        "en": "M111"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1040/white.png",
+      "scanName": "M111",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1041": {
+      "name": {
+        "zh": "M111 星火版",
+        "en": "M111 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1041/white.png",
+      "scanName": "M111 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1042": {
+      "name": {
+        "zh": "AM60",
+        "en": "AM60"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1042/white.png",
+      "scanName": "AM60",
+      "dpi": {
+        "multiLevel": true,
+        "options": [
+          {
+            "value": 800,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1200,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1600,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3200,
+            "label": {
+              "zh": "3200",
+              "en": "3200"
+            }
+          }
+        ],
+        "default": 1200
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              110,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "弱",
+              "en": "Low"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "正常",
+              "en": "Normal"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "强",
+              "en": "High"
+            }
+          }
+        ]
+      }
+    },
+    "1044": {
+      "name": {
+        "zh": "AM50 Pro",
+        "en": "AM50 Pro"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1044/white.png",
+      "scanName": "AM50 Pro",
+      "dpi": {
+        "multiLevel": true,
+        "options": [
+          {
+            "value": 800,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1200,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1600,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3200,
+            "label": {
+              "zh": "3200",
+              "en": "3200"
+            }
+          }
+        ],
+        "default": 1200
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4000,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "弱",
+              "en": "Low"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "正常",
+              "en": "Normal"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "强",
+              "en": "High"
+            }
+          }
+        ]
+      }
+    },
+    "1045": {
+      "name": {
+        "zh": "AM50",
+        "en": "AM50"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1045/white.png",
+      "scanName": "AM50",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 250,
+            "label": {
+              "zh": "250",
+              "en": "250"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "1046": {
+      "name": {
+        "zh": "Lite-M320 星火版",
+        "en": "Lite-M320 Spark"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1046/black.png",
+      "scanName": "M320 Spark",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1047": {
+      "name": {
+        "zh": "AM50 Ultra+",
+        "en": "AM50 Ultra+"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1047/black.png",
+      "scanName": "AM50 Ultra+",
+      "dpi": {
+        "multiLevel": true,
+        "options": [
+          {
+            "value": 800,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1200,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1600,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3200,
+            "label": {
+              "zh": "3200",
+              "en": "3200"
+            }
+          }
+        ],
+        "default": 1200
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 2000,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4000,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "触发灯效",
+              "en": "Trigger effect"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "离线录音灯光",
+              "en": "Offline recording light"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "弱",
+              "en": "Low"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "正常",
+              "en": "Normal"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "强",
+              "en": "High"
+            }
+          }
+        ]
+      }
+    },
+    "1049": {
+      "name": {
+        "zh": "AM40",
+        "en": "AM40"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1049/1049.png",
+      "scanName": "AM40",
+      "dpi": {
+        "multiLevel": true,
+        "options": [
+          {
+            "value": 800,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1200,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1600,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3200,
+            "label": {
+              "zh": "3200",
+              "en": "3200"
+            }
+          }
+        ],
+        "default": 1200
+      }
+    },
+    "1050": {
+      "name": {
+        "zh": "M110 Pro",
+        "en": "M110 Pro"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1050/white.png",
+      "scanName": "M110 Pro",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1051": {
+      "name": {
+        "zh": "M110 Pro",
+        "en": "M110 Pro"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/1051/white.png",
+      "scanName": "M110 Pro",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "1052": {
+      "name": {
+        "zh": "LM20",
+        "en": "LM20"
+      },
+      "category": "mouse",
+      "template": 2,
+      "image": "assets/devices/1052/1052.png",
+      "scanName": "LM20",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 0,
+            "label": {
+              "zh": "800",
+              "en": "800"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "2000",
+              "en": "2000"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "zh": "3000",
+              "en": "3000"
+            }
+          },
+          {
+            "value": 5,
+            "label": {
+              "zh": "4000",
+              "en": "4000"
+            }
+          },
+          {
+            "value": 6,
+            "label": {
+              "zh": "5000",
+              "en": "5000"
+            }
+          }
+        ],
+        "default": 1
+      },
+      "polling": {
+        "usb": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "ble": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          }
+        ],
+        "cable": [
+          {
+            "value": 125,
+            "label": {
+              "zh": "125",
+              "en": "125"
+            }
+          },
+          {
+            "value": 500,
+            "label": {
+              "zh": "500",
+              "en": "500"
+            }
+          },
+          {
+            "value": 1000,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          }
+        ]
+      },
+      "light": {
+        "effects": [
+          {
+            "value": 1,
+            "label": {
+              "zh": "单色",
+              "en": "Solid"
+            }
+          },
+          {
+            "value": 3,
+            "label": {
+              "zh": "呼吸",
+              "en": "Breathing"
+            }
+          }
+        ],
+        "colors": [
+          {
+            "value": [
+              0,
+              255,
+              255
+            ],
+            "label": {
+              "zh": "科技蓝",
+              "en": "Tech Blue"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              0
+            ],
+            "label": {
+              "zh": "时尚红",
+              "en": "Fashion Red"
+            }
+          },
+          {
+            "value": [
+              0,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "青春绿",
+              "en": "Youth Green"
+            }
+          },
+          {
+            "value": [
+              255,
+              0,
+              255
+            ],
+            "label": {
+              "zh": "活力紫",
+              "en": "Vitality Purple"
+            }
+          },
+          {
+            "value": [
+              255,
+              255,
+              0
+            ],
+            "label": {
+              "zh": "热情黄",
+              "en": "Passion Yellow"
+            }
+          }
+        ],
+        "brightness": []
+      }
+    },
+    "3000": {
+      "name": {
+        "zh": "T8",
+        "en": "T8"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3000/3000.png",
+      "scanName": "T8"
+    },
+    "3005": {
+      "name": {
+        "zh": "D1",
+        "en": "D1"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3005/3005.png",
+      "scanName": "D1"
+    },
+    "3006": {
+      "name": {
+        "zh": "T8",
+        "en": "T8"
+      },
+      "category": "keyboard",
+      "template": 12,
+      "image": "assets/devices/3006/3006.png",
+      "scanName": "T8"
+    },
+    "3007": {
+      "name": {
+        "zh": "T8 星火版",
+        "en": "T8 Spark"
+      },
+      "category": "keyboard",
+      "template": 12,
+      "image": "assets/devices/3007/3007.png",
+      "scanName": "T8"
+    },
+    "3009": {
+      "name": {
+        "zh": "D1 PRO",
+        "en": "D1 PRO"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3009/3009.png",
+      "scanName": "D1 Pro"
+    },
+    "3010": {
+      "name": {
+        "zh": "D1 Lite",
+        "en": "D1 Lite"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3010/3010.png",
+      "scanName": "D1Lite"
+    },
+    "3012": {
+      "name": {
+        "zh": "K1",
+        "en": "K1"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3012/3012.png",
+      "scanName": "K1"
+    },
+    "3015": {
+      "name": {
+        "zh": "N18",
+        "en": "N18"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3015/3015.png",
+      "scanName": "N18"
+    },
+    "3016": {
+      "name": {
+        "zh": "T8 Lite",
+        "en": "T8 Lite"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3016/3016.png",
+      "scanName": "T8Lite"
+    },
+    "3017": {
+      "name": {
+        "zh": "K1",
+        "en": "K1"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": "assets/devices/3017/3017.png",
+      "scanName": "K1"
+    },
+    "3018": {
+      "name": {
+        "zh": "H300",
+        "en": "H300"
+      },
+      "category": "keyboard",
+      "template": 11,
+      "image": null,
+      "scanName": "H300"
+    },
+    "4000": {
+      "name": {
+        "zh": "S1",
+        "en": "S1"
+      },
+      "category": "Mic",
+      "template": 20,
+      "image": "assets/devices/4000/4000.png",
+      "scanName": "S1"
+    },
+    "4001": {
+      "name": {
+        "zh": "S2",
+        "en": "S2"
+      },
+      "category": "Mic",
+      "template": 20,
+      "image": "assets/devices/4001/4001.png",
+      "scanName": "S2"
+    },
+    "5016": {
+      "name": {
+        "zh": "Dongle Mic",
+        "en": "Dongle Mic"
+      },
+      "category": "Mic",
+      "template": 20,
+      "image": "assets/devices/5016/5016.png"
+    },
+    "6500": {
+      "name": {
+        "zh": "AI-Hub",
+        "en": "AI-Hub"
+      },
+      "category": "Mic",
+      "template": 20,
+      "image": "assets/devices/6500/6500.png"
+    },
+    "K310": {
+      "name": {
+        "zh": "K310",
+        "en": "K310"
+      },
+      "category": "keyboard",
+      "template": 10,
+      "image": "assets/devices/K310/K310.png",
+      "scanName": "K310"
+    },
+    "K710": {
+      "name": {
+        "zh": "K710",
+        "en": "K710"
+      },
+      "category": "keyboard",
+      "template": 10,
+      "image": "assets/devices/K710/K710.png",
+      "scanName": "K710"
+    },
+    "M110": {
+      "name": {
+        "zh": "M110",
+        "en": "M110"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/M110/white.png",
+      "scanName": "M110",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "M210": {
+      "name": {
+        "zh": "M210",
+        "en": "M210"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/M210/black.png",
+      "scanName": "M210",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "M320": {
+      "name": {
+        "zh": "Lite-M320",
+        "en": "Lite-M320"
+      },
+      "category": "mouse",
+      "template": 0,
+      "image": "assets/devices/M320/white.png",
+      "scanName": "Lite",
+      "dpi": {
+        "multiLevel": false,
+        "options": [
+          {
+            "value": 2,
+            "label": {
+              "zh": "1000",
+              "en": "1000"
+            }
+          },
+          {
+            "value": 0,
+            "label": {
+              "zh": "1200",
+              "en": "1200"
+            }
+          },
+          {
+            "value": 1,
+            "label": {
+              "zh": "1600",
+              "en": "1600"
+            }
+          }
+        ],
+        "default": 0
+      }
+    },
+    "ai_std": {
+      "name": {
+        "zh": "讯飞AI鼠标STD",
+        "en": "iFLYMouse AI"
+      },
+      "category": null,
+      "template": null,
+      "image": null
+    }
+  }
+}

@@ -574,3 +574,195 @@
     padding: 16px;
   }
 }
+
+/* Device detail hero with the official product photo. The lightbox uses a
+   light neutral artwork stage on both themes so white and black device
+   renders stay legible. All surrounding surfaces still use theme tokens. */
+.ms-hero {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 12px 26px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 20px 24px;
+}
+
+.ms-photo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 218px;
+  padding: 14px 18px;
+  overflow: hidden;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 18px;
+  background: radial-gradient(circle at 48% 38%, #ffffff 0%, #f2f5f9 58%, #e9edf4 100%);
+}
+
+.ms-device-photo {
+  display: block;
+  width: 100%;
+  max-width: 214px;
+  max-height: 238px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(24, 35, 55, 0.2));
+  user-select: none;
+}
+
+.ms-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 180px;
+  color: #8791a3;
+}
+
+.ms-hero-info {
+  min-width: 0;
+}
+
+.ms-overline {
+  display: block;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ms-device-title {
+  margin: 5px 0 0;
+  color: var(--dsw-alias-label-primary);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ms-device-meta {
+  margin: 7px 0 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ms-warn-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-state-warn-primary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.ms-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--dsw-alias-border-l1);
+}
+
+.ms-stats div {
+  min-width: 0;
+}
+
+.ms-stats dt {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.ms-stats dd {
+  margin: 3px 0 0;
+  color: var(--dsw-alias-label-primary);
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ms-instant-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -3px 0 11px;
+}
+
+.ms-instant-pill {
+  padding: 3px 10px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.ms-saving {
+  color: var(--dsw-alias-brand-primary);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ms-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ms-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ms-enter-hint {
+  flex: 1 1 180px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .ms-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .ms-photo-stage {
+    min-height: 178px;
+  }
+
+  .ms-device-photo {
+    max-height: 192px;
+  }
+
+  .ms-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-instant-row {
+    justify-content: flex-start;
+  }
+}

@@ -2,6 +2,12 @@
 
 The [MIT License](LICENSE) in this repository applies to the plugin bridge, tool layer, scripts, and documentation originally authored here. It does not relicense the third-party components listed below; those remain under their own terms.
 
+## Assistant5 permission catalog and product images
+
+- Files: `lib/device-catalog.json` and `assets/devices/`.
+- Source: the local Assistant5 `docs/permission` directory (69 model permission packs, version 14). The catalog is a simplified derivative containing only the name, category/template, primary product image, DPI options, polling-rate options, and template-2 light options used by this plugin; `functions`, `device_keys`, `supported_features`, `device_images` URLs, and other fields were removed.
+- Product images are the first locally available image from each pack's `device_images` list (copied verbatim; 67 of 69 models have one). They remain the property of the device manufacturer/project owner. The inspected Assistant5 checkout did not contain a separate license file for these materials; they are included at the repository owner's request and are not relicensed by this repository's MIT License.
+
 ## zod
 
 - Used by the Host remote descriptors and bundled into `dist/client.js`.

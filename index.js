@@ -9,25 +9,26 @@ export const inject = ['tools', 'typert'];
 /**
  * Host plugin entry.
  *
- * The native library is loaded and mspeech_dm_start() is called while this
- * effect is installed.  Its disposer is intentionally synchronous: it calls
- * mspeech_dm_stop(), mspeech_dm_destroy() and dlclose()/FreeLibrary() before
- * returning, so a disabled or reloaded plugin does not leave a device handle.
+ * The native library is not opened at install/activation time. A visible device
+ * page holds a lease for as long as it is shown, and each tool call opens the
+ * manager only for that call. Releasing the last lease calls mspeech_dm_stop(),
+ * mspeech_dm_destroy() and dlclose()/FreeLibrary(), so switching away from the
+ * device page returns the handle to Assistant5 and other applications.
  */
 export function apply(ctx, config) {
   const logger = typeof ctx.logger === 'function' ? ctx.logger('mspeech-device') : null;
   const service = new DeviceService(config, logger);
-  const onExit = () => service.dispose();
+  const onExit = () => service.shutdown();
 
   ctx.effect(() => ctx.typert.register(TYPERT));
-  new MspeechDeviceUiRemote(ctx, service);
+  const uiRemote = new MspeechDeviceUiRemote(ctx, service);
 
   ctx.effect(() => {
     process.once('exit', onExit);
-    service.start();
     return () => {
       process.removeListener('exit', onExit);
-      service.dispose();
+      uiRemote.dispose();
+      service.shutdown();
     };
   });
 

@@ -74,7 +74,8 @@ Assistant5 维护本地数据库和云端权限，会依据 `permission_config.t
 
 - 不把 Assistant5 的后台业务状态（登录、设置保留、按键分发、OTA 等）复制进 DSH；
 - 工具对一个显式的设备 key 直接发送 SDK 设置；
-- 高层的 `set_light` 和 `set_backlight` 按 Assistant5 的底层参数规则做了转换，但 `set_dpi` 等 u32 设置保持原始值，不做权限/型号 quirk 校验；
+- 高层的 `set_light` 和 `set_backlight` 按 Assistant5 的底层参数规则做了转换，`set_dpi` 等工具的 u32 设置保持原始值，不做权限/型号 quirk 校验；
+- 桌面界面读取由 permission 简化的 `device-catalog.json` 来决定名称、图片、DPI 语义、回报率和灯光选项。对于 `device_dpi.multi_level:false` 的型号，界面按钮显示 DPI 标签但发送配置里的 `api_value` 索引（与 Assistant5 的固定档位写入一致）；`multi_level:true` 的型号直接发送 DPI 值；
 - 设备快照不经过 `map_device_snapshot` 的 UI 映射；summary 只选取主要字段，`get` 返回原始 SDK 快照。
 
 ## 3. 本插件的桥接设计
@@ -86,10 +87,12 @@ Assistant5 维护本地数据库和云端权限，会依据 `permission_config.t
   - 设备读取：JSON 缓冲从 8 KiB 开始，遇 `-25` 指数扩大到 4 MiB；写入：u32、u8 对、RGB 字节数组的严格范围检查由 C++/JS 双重校验。
   - `close()`：`stop` → `destroy` → `dlclose`/`FreeLibrary` → 恢复环境；记录 `stopCode`、`destroyCode`、`handleReleased`、`unloaded`、`stillLoaded`、`fullyUnloaded`。`close()` 幂等。若 `destroy` 或平台卸载 API 失败，不会强卸/丢引用，并报告未完全关闭。
 - `lib/service.js`：配置校验、单设备选择（key / MAC / 型号）、等待会话与初始快照、写操作语义、tracking `recentWrites`。
-  - **connect/disconnect**：SDK 的 `list_devices_json` 只返回 Ready 会话，因此这两个动作显式传 `device` 时只把它当作已知 key 直接交给 `mspeech_dm_connect` / `mspeech_dm_disconnect`；若该 key 恰好在 Ready 列表里，也会先解析 MAC/型号别名。省略 `device` 时仍要求恰好一台 Ready 设备。注意：这只是把非 Ready key 也交给 SDK 决定，**并不意味着 SDK 一定能重连**；实测 AM50 BLE 在 `disconnect` 后 `connect` 返回 `-22`（见验证记录），重新扫描需禁用再启用插件或重启 DSH。
-- `lib/tool.js`：`mspeech_device` 工具定义、参数检查、把各 action 分派到同一 service。
-- `index.js`：`ctx.effect` 安装期间 `service.start()`；cleanup 与 `process` exit 钩子调用 `service.dispose()`。不要在该进程内再实例化第二个 `DeviceService`（addon 的 `ALREADY_OPEN` 会阻止单进程双 BLE 实例）。
-- `lib/ui-protocol.js` / `lib/ui-remote.js`：面向界面的两个 Typert Remote 方法 `state()`、`invoke(request)`。`state` 只读快照与 `recentWrites`；`invoke` 通过白名单 action 调用同一个 `DeviceService`，不新增第二个句柄。`ui.*Requests` 计数写入 `mspeech_device status`，用于确认界面确实在调用 Host。
+  - **connect/disconnect**：SDK 的 `list_devices_json` 只返回 Ready 会话，因此这两个动作显式传 `device` 时只把它当作已知 key 直接交给 `mspeech_dm_connect` / `mspeech_dm_disconnect`；若该 key 恰好在 Ready 列表里，也会先解析 MAC/型号别名。省略 `device` 时仍要求恰好一台 Ready 设备。注意：这只是把非 Ready key 也交给 SDK 决定，**并不意味着 SDK 一定能重连**；实测 AM50 BLE 在 `disconnect` 后 `connect` 返回 `-22`（见验证记录），重新扫描需切出再进入设备页面、禁用再启用插件或重启 DSH。
+  - **lease 方法**：`acquire(owner)` 加入 owner 集合，第一个 owner 才调用 `start()`；`release(owner)` 在最后一个 owner 离开时 `dispose()`；`shutdown()` 清空 owner 并关闭。`start()` 可在同一 service 的 lease 周期之间重复调用。
+- `lib/tool.js`：`mspeech_device` 工具定义、参数检查、把各 action 分派到同一 service。除 `status` 外的每次 `execute` 会 `acquire('tool:<uuid>')` 并在 `finally` 中 `release`；`status` 不获取句柄。
+- `index.js`：插件激活时只创建 `DeviceService` 与 `MspeechDeviceUiRemote`，**不调用 `service.start()`**；cleanup 与 `process` exit 钩子调用 `uiRemote.dispose()`/`service.shutdown()`。不要在该进程内再实例化第二个 `DeviceService`（addon 的 `ALREADY_OPEN` 会阻止单进程双 BLE 实例）。
+- `lib/ui-protocol.js` / `lib/ui-remote.js`：面向界面的五个 Typert Remote 方法 `enter(leaseId)`、`state(leaseId)`、`invoke(leaseId, request)`、`leave(leaseId)`、`image(model)`。`uiLeases` 管理 15 秒 TTL 的 UI lease；`state` 只读快照与 `recentWrites`，不自动为已过期 lease 续命；`invoke` 通过白名单 action 调用同一个 `DeviceService` 并持有一个短命 operation owner；`image` 从 `assets/devices` 读取官方图片返回 data URL。`ui.*Requests` 与 `ui.activeLeases` 写入 `mspeech_device status`，用于确认界面确实在调用 Host。
+- `lib/device-catalog.json` + `assets/devices/`：由 `scripts/build-device-catalog.mjs` 从 Assistant5 permission 生成的简化设备目录（69 型号）和每型号第一张本地官方图片（67 张）。Client 只读取目录；图片通过 `image` Remote 按需加载。
 
 ## 4. 动态库来源与哈希
 
@@ -106,34 +109,37 @@ Windows 的 `mspeech_device.dll`、`libusb-1.0.dll`、`vcruntime140*.dll` 从 As
 
 ## 5. 验证记录
 
-环境：macOS arm64，DSH `0.3.0-rc.3`，Electron Node `v24.22.3`；独立脚本使用 Node `v22.17.1`。
+环境：macOS arm64，DSH `0.3.0-rc.3`，Electron Node `v24.22.3`；独立脚本使用 Node `v22.17.1`。设备页通过 Orca Computer Use 在后台读取 DSH 的 AX 树/窗口截图（未使用 `--restore-window`）。
 
 1. **独立桥测试**：`node scripts/test-addon.mjs --channel mspeech --wait 4000` 通过；打开后 `open=true`、`handleHeld=true`、`libraryLoaded=true`、ABI=2；关闭后 `open=false`、`handleHeld=false`、`libraryLoaded=false`、`lastClose.ok=true`、`destroyCode=0`、`handleReleased=true`、`unloaded=true`；同进程再次 open/close 成功；删除后再调 close 返回 `alreadyClosed=true`。
-2. **真实设备（第一次打开，channel=mspeech）**：1 秒内发现 BLE AM50 Pro，key `会话 key`，型号 `1044`，MAC `ff:49:05:6f:e9:ff`，版本 `1.1.1.9`；`get` 读到 DPI 2100、回报率 125、电池 3724 mV、theme light_effect=3、rgb=[0,255,255]、brightness=255。`showcome` 频道下没有发现该设备（符合其 BLE 白名单不含 AM50 的配置）。
-3. **DPI 写入实测**：`setDpi(key,1600)` 返回 `ok`；同一个打开的连接内 `get` 仍显示 2100（SDK 缓存未确认）；关闭并重新打开后初始快照读到 1600；随后 `setDpi(key,2100)` 恢复，并在当前重新打开的 DSH 插件快照里读到 2100。测试把设置恢复到了原值。
-4. **DSH 内工具**：`mspeech_device` 已出现在 `cordis_inspect Tool.listTools`；通过实际 DSH 工具调用 `status` → `list` → `get` → `set_dpi(2100)` 均成功；`status.session` 当前 `deviceCount=1`、`handleHeld=true`。
-5. **DSH 插件生命周期**：用 `plugin_manager set_plugin target=include:mspeech-device enabled=false` 禁用后重新启用；重新启用后的工具 `status` 显示 `lifecycle=active`，`lastClose` 为 `ok=true, stopCode=0, destroyCode=0, handleReleased=true, unloaded=true`，并重新发现设备，说明旧句柄/单例被正确清理，没有 `ALREADY_OPEN`。
-6. **macOS 卸载观察**：在独立测试里，`dlclose` 返回成功，`handleHeld`/`libraryLoaded` 都变 false，`lastClose.ok=true`、`handleReleased=true`，但 `libraryMapped=true`（`dlopen(RTLD_NOLOAD)` 仍能找到镜像）且 `lastClose.fullyUnloaded=false`；多次 open/close 仍成功。镜像为何仍可见（平台 dyld 行为、内部其它引用等）未定位；`stillLoaded` / `fullyUnloaded` 只报告这一事实，不能据此断言引用计数为零。Windows 的运行时行为未在真机验证。
-7. **connect 边界（AM50 BLE）**：在 DSH 工具中先 `disconnect(device=会话 key)` 成功，`list` 返回 0 台；立即用同一 key 调用 `connect` 得到 SDK `-22 MSPEECH_ERR_DEVICE_KEY_NOT_FOUND`。禁用再启用插件后自动扫描重新连接（`deviceCount=1`、lifecycle=active）。因此工具、README 和错误提示不再把 `connect` 描述成任意已知 key 都能重新发现设备；`connect` 仅对管理器仍跟踪的 key 有意义。
-8. **DSH *Client* 界面（真实运行中页面）**：`cordis_inspect Slots.listSubTree` 显示 `sidebar.panellist` 的 `mspeech-device-panel`、`settings.section` 的 `mspeech-device-settings`、`main` 的 `mspeech-device-panel` 均为 `active:true`。`mspeech_device action=status` 的 `ui.stateRequests` 在运行期间由 3 增长到 106，证明 Client bundle 不仅编译成功，而且正在通过 Typert Remote 调用 Host 的 `state()`（不是只做了静态 slot 注册）。此阶段 `ui.invokeRequests=0`，因为未通过真实鼠标点击面板。
-9. **UI 自动化测试**：`node scripts/test-ui.mjs` 用 jsdom + React 19 渲染真实 `view.jsx`，验证 DPI 1600 预设→应用、回报率 500→应用、呼吸/单色灯光应用参数、错误提示、空设备状态、中英文切换以及控制器失败结果；`node scripts/test-ui-remote.mjs` 验证 Host `state/invoke` 的 action 映射、Zod 输入校验和失败结果。静态检查 `node --check dist/client.js` 通过，打包后的 client bundle 注册了 `apply`/`inject` 两个导出。
+2. **真实设备（0.2.0 时期，channel=mspeech）**：1 秒内发现 BLE AM50 Pro，key 为会话 key，型号 `1044`，MAC `ff:49:05:6f:e9:ff`，版本 `1.1.1.9`；`get` 读到 DPI 2100、回报率 125、电池 3724 mV、theme light_effect=3、rgb=[0,255,255]、brightness=255。`showcome` 频道下没有发现该设备（符合其 BLE 白名单不含 AM50 的配置）。
+3. **DPI 写入实测（0.2.0 时期）**：`setDpi(key,1600)` 返回 `ok`；同一个打开的连接内 `get` 仍显示 2100（SDK 缓存未确认）；关闭并重新打开后初始快照读到 1600；随后 `setDpi(key,2100)` 恢复，并在重新打开的 DSH 插件快照里读到 2100。测试把设置恢复到了原值。
+4. **按需打开与工具租约（0.3.0）**：禁用再启用插件后、设备页面未打开时，`mspeech_device(action="status")` 返回 `lifecycle=inactive`、`addonPath=null`、`error=null`、`ui={stateRequests:0, invokeRequests:0, activeLeases:0}`。随后单独调用 `mspeech_device(action="list", waitMs=3000)` 成功（返回 4 条，含 2 个接收器与 AM30 等），调用结束后立即 `status` 显示 `lifecycle=closed`、`loaded=false`、`handleHeld=false`、`lastClose.ok=true`、`stopCode=0`、`destroyCode=0`、`handleReleased=true`、`unloaded=true`、`activeLeases=0`。这验证了工具调用期间临时打开、结束后释放，而不是插件启动即常驻。
+5. **页面租约与切出释放（0.3.0）**：用 Orca 后台点击侧边栏 **马道智能设备** 后，AX 树显示标题“马道智能设备”、`已连接 3 台`、设备按钮 `AM60(ed:95)` / `AM30(9c:41)` / `T8 星火版(be:54)`、AM60 官方产品图与 `设备详情` 数据；`status` 显示 `lifecycle=active`、`activeLeases=1`，`ui.stateRequests` 由 19 继续增长到 156。点击侧边栏会话切到对话后，`status` 变为 `lifecycle=closed`、`handleHeld=false`、`loaded=false`、`activeLeases=0`，`stateRequests` 停在 26 不再增长。再点回 **马道智能设备** 后页面重新打开、`lifecycle=active`、`activeLeases=1`、`stateRequests` 再次增长；HMR 后默认优先选中有可调项的 AM60（而不是没有控件的 T8）。UI 顶部按钮名称、真实设备名、图片、DPI/回报率/灯光卡片和“选择即可生效，无需点击应用”提示均在真实窗口中观察到。
+6. **设备目录与 UI 能力**：`node scripts/test-device-catalog.mjs` 校验 69 个型号、67 张本地产品图、50 个 DPI 配置、12 个回报率配置、12 个模板 2 灯光配置；确认 AM50 Pro(1044) 的 `multi_level:true` 与自定义选项，AM30(1012) 的 `multi_level:false` 且 `options.api_value` 为 0..6，T8(3007) 没有 DPI/回报率/灯光配置。`node scripts/test-ui.mjs` 用 jsdom + React 19 渲染真实 `view.jsx`，验证目录驱动的名称 `AM50 Pro(e9:ff)`/`AM30(9c:41)`/`AM60(ed:95)`、产品图 RPC、即时 DPI/回报率/灯光调用、固定档位写入索引（AM30 点击 2000 写入 3）、失败撤销乐观选择、设备切换、中英文、无控件型号与自动选中策略。
+7. **Host UI Remote**：`node scripts/test-ui-remote.mjs` 覆盖 `enter/state/invoke/leave` 租约、state 不续租时不会复活已过期租约、action 映射与 Zod 校验、`set_light` 参数、`image('1044')` 返回 PNG data URL、写操作异常时 operation owner 的清理；`node --check dist/client.js` 通过，构建后的 bundle 暴露 `apply`/`inject`。
+8. **macOS 卸载观察**：在独立测试里，`dlclose` 返回成功，`handleHeld`/`libraryLoaded` 都变 false，`lastClose.ok=true`、`handleReleased=true`，但 `libraryMapped=true`（`dlopen(RTLD_NOLOAD)` 仍能找到镜像）且 `lastClose.fullyUnloaded=false`；多次 open/close 仍成功。镜像为何仍可见（平台 dyld 行为、内部其它引用等）未定位；`stillLoaded` / `fullyUnloaded` 只报告这一事实，不能据此断言引用计数为零。Windows 的运行时行为未在真机验证。
+9. **connect 边界（AM50 BLE）**：在 DSH 工具中先 `disconnect(device=会话 key)` 成功，`list` 返回 0 台；立即用同一 key 调用 `connect` 得到 SDK `-22 MSPEECH_ERR_DEVICE_KEY_NOT_FOUND`。禁用再启用插件后自动扫描重新连接。因此工具、README 和错误提示不再把 `connect` 描述成任意已知 key 都能重新发现设备；`connect` 仅对管理器仍跟踪的 key 有意义。切出设备页面再重新进入现在也会释放句柄并重新扫描。
 
-## 6. DSH 桌面端界面
+## 6. DSH 桌面端界面与设备目录
 
 参考 [SonicloudTech/dsh-sonicloud-device](https://github.com/SonicloudTech/dsh-sonicloud-device)（clone 时 `25e06d6`）的实现思路：
 
 - `package.json` 的 `dsh.client.platform = 'web'` + `exports['./client']`，用 esbuild 把 React/Client 源打成 CJS 形态的 `dist/client.js`，外面包一层 `window.__ModuleLoader__.load({id, factory(require){...}})`；`react` 留给宿主的模块表。
-- 客户端同时注册 `settings.section`（及同 id 的 `settings.section.icon`）和 `sidebar.panellist` + `main`（相同 key），用户既可以从侧边栏打开独立面板，也可以在设置里找到同一份界面。注册归子作用域持有，由插件卸载时的 `ui.dispose()`/`unmountRemote()` 清理。
-- Host 使用 `TypertRemoteService`；`ctx.typert.register(TYPERT)` 注册描述符，客户端用 `ctx.remote.$mount(REMOTE)` 挂载后再 `ctx.inject(['remote.mspeechDevice','slots'], ...)` 使用命名空间。Host/Client 共享同一份 `DeviceService`，UI 不接触原生动态库或第二个设备管理器。
-- Reference 用 stream/`watch` 推送状态并依赖 DSH 的 UI primitives；本插件为兼容 0.3.0-rc.3 和避免直接依赖会变的 Client 组件包，改为轮询 `state()`（2 s）和通用 `invoke(request)` 两个 Remote 方法，控件全部自绘并使用 `--dsw-alias-*` 主题 token。页面只覆盖最常用的 DPI、回报率和 AM50 灯光；其余仍由 `mspeech_device` 工具调用同一个 Host service。
-- 型号能力按当前交付证据门控：AM50 Pro（1044）的预设来自 Assistant5 缓存权限表（DPI 800/1200/1600/3200；回报率 BLE 125、USB 125/500/1000/2000、有线 125/500/1000/2000/4000；灯效仅 1/3，UI 另提供 0=关闭）。未知型号不显示预设、不显示 `set_light` 控件，只保留自定义数值输入并提示可能被设备忽略；灯光卡提示改用原始工具，避免把 T8 背光误走 `set_light`。`touched` 草稿只在用户编辑时锁定，写入成功或外部读数变化后会重新同步（且编辑中的草稿不会被轮询覆盖）。
-- Client 源在 `src/client/`：`view.jsx` 设备摘要、DPI/回报率数值卡、灯光卡、最近写入；`controller.js` 负责轮询、错误状态、并发 busy guard；`i18n.js` 注册 `zh`/`en` 字典；`icon.jsx` 提供资源内 SVG。`dist/client.js` 已预构建并随包发布，普通用户无需 `npm install` 或构建。
+- 客户端同时注册 `settings.section`（及同 id 的 `settings.section.icon`）和 `sidebar.panellist` + `main`（相同 key）；注册归子作用域持有，由插件卸载时的 `ui.dispose()`/`unmountRemote()` 清理。
+- Host 使用 `TypertRemoteService`；`ctx.typert.register(TYPERT)` 注册描述符，客户端用 `ctx.remote.$mount(REMOTE)` 挂载后再 `ctx.inject(['remote.mspeechDevice','slots'], ...)` 使用命名空间。Remote 方法：`enter(leaseId)`、`state(leaseId)`、`invoke(leaseId, request)`、`leave(leaseId)`、`image(model)`；`state()` 只读快照与 `recentWrites`，`invoke` 通过白名单 action 调用同一个 `DeviceService`，不新增第二个句柄。
+- 租约模型：客户端 `useActivateWhileVisible` 同时监听 `IntersectionObserver` 与 `visibilitychange`，只有设备页面真正显示时才 `activate()`（共享控制器按可见视图引用计数）。`activate` 发 `enter` 获取 Host lease；`state()` 每次续租（每 2 秒）；页面卸载/隐藏/切出时 `deactivate` 发 `leave`。Host 用 `uiLeases` 记录 owner `ui:<leaseId>`，15 秒 TTL、每 3 秒清理；`DeviceService.acquire/release` 维护 owner 集合，最后一个 owner 释放才 `dispose()`。工具除 `status` 外每次调用 acquire 一个 `tool:<uuid>` owner、finally release；`status` 不获取句柄。
+- 设备目录：`scripts/build-device-catalog.mjs` 从 Assistant5 `docs/permission` 的 69 个 JSON 生成 `lib/device-catalog.json` 并复制每个型号 `device_images` 顺序中第一个本地可用的官方图片到 `assets/devices/<model>/`。只保留 name（zh/en）、category/template、image、dpi、polling、light；删去 `functions`、`device_keys`、`supported_features` 等。`image(model)` 由 Host 按需读取并以 data URL 返回，Client 只缓存当前页面的模型图，不把 7.7 MB 图片打进 bundle。
+- DPI 能力按目录区分：`multi_level:true`（1044/1042/1031/1047/1049）显示“可自定义”，预设/自定义值都直接写 DPI 值；`multi_level:false` 显示“固定档位”，按钮标签是 DPI（如 1200），发送的是配置 `api_value` 索引（AM30 的 2000→3）。无 `device_dpi` 的型号不显示 DPI 卡。回报率按 `device_polling_rate` 的 usb/ble/cable 与当前连接选择选项；模板 2 灯光按 `device_light.effect/colors/brightness` 生成选项，额外提供 0=关闭；其他模板（T8 背光、M520 索引色等）不显示错误控件。未知型号不显示预设/灯光控件，只显示设备实时信息和工具提示。
+- 即时设置：所有离散控件点击后直接 `invoke`，没有 Apply 按钮；自定义 DPI 输入按 Enter 或移出输入卡后提交；写入期间禁用控件并显示“应用中…”，失败时回滚该控件的乐观选择。成功/失败用顶部 banner 和 `recentWrites` 反馈。Controller 仍只接受单飞 invoke；新数据到达时仅在用户未编辑自定义 DPI 草稿的情况下同步输入框。
+- 设备详情布局：`DeviceHero` 用两栏卡片（移动端单列）展示 218px 产品图 lightbox、`设备详情` overline、真实名称 `名称(末两段 MAC)`、型号/连接/MAC、电量/固件/当前 DPI/当前回报率；设备切换按钮使用同一真实名称。`isSettableDevice` 过滤 `deviceType=dongle` 接收器条目并隐藏识别中的空条目；初始选择优先第一个有控件的设备，防止先落到 T8 这类无控件的键盘。
+- Client 源在 `src/client/`：`view.jsx`（DeviceHero/DPI/回报率/灯光/最近写入）、`controller.js`（可见性激活、enter/state/invoke/leave、busy guard、错误状态）、`i18n.js`（`zh`/`en` 字典）、`icon.jsx`。`dist/client.js` 已预构建并随包发布，普通用户无需 `npm install` 或构建。
 
 ## 7. 尚未验证 / 边界
 
 - Windows x64 运行期（二进制已交叉编译，符号导出已验证，但无法在本机运行 Windows Node/Electron）。
 - macOS x86_64 运行期（addon 已是 universal，设备 dylib 为 x86_64 thin，未在 Intel 进程执行）。
-- SHOWCOME 真实设备、T8 背光设备；`set_light`/`set_backlight`/`set_led_intensity` 的真机写入（当前只做了参数语义与编译路径核对）。
+- SHOWCOME/PK200 等真机设备；T8 背光、M520 索引色、语音灯光/离线灯、LED 亮度的可视化控制尚未进入界面（仍由工具参数处理）。
 - `set_dpi` 之后同连接快照不更新的 AM50 延迟是设备/SDK 行为，不是本桥的缓存；可重新连接验证。
-- DSH 的插件详情页/图标在当前环境没有浏览器控制工具，因此未截图；已核对 manifest 的资源导出、locale 和 SVG 语法，渲染外观等待用户启用后查看。
-- 界面像素布局和真实鼠标点击路径尚未截图验证（CUA 在本机没有辅助功能/屏幕录制权限）。已验证真实 Client 的 slot 注册与 `state()` 轮询；`invoke` 的 Host 映射和 React 交互分别有测试，但没有在真实页面上点击按钮完成端到端写入。
+- **真实 UI 点击写入仍未完成端到端验证**：Orca 后台 AX 元素点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击因窗口处于另一 Stage Manager 舞台被拒绝；`ui.invokeRequests` 仍为 0。`state()` 轮询、`enter/leave` 租约与页面切换已在真实页面验证；`invoke` 的 Host 映射由 `test-ui-remote.mjs` 覆盖，React 控件到 `controller.invoke` 的调用链由 `test-ui.mjs` 覆盖。真实窗口的视觉检查为 1280x820 暗色主题截图（Orca）；窄窗口、浅色主题和滚动到灯光卡底部尚未截图检查。
+- DSH 插件详情页的图标/预览未在当前界面另行截图；已核对 locale 和 SVG 语法。

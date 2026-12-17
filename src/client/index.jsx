@@ -25,12 +25,12 @@ export async function apply(ctx) {
     ui = ctx.inject(['remote.mspeechDevice', 'slots'], (scope) => {
       const controller = new DeviceUiController(scope.remote.mspeechDevice);
       const label = () => locale.bind(NAMESPACE)('title');
-      const injected = () => ({ controller, locale });
+      const injected = () => ({ controller, locale, api: scope.remote.mspeechDevice });
 
-      scope.effect(() => {
-        controller.start();
-        return () => controller.dispose();
-      });
+      // Views call controller.activate()/deactivate() from their visibility
+      // effect. The Host only holds the native device handle while a device
+      // page is actually visible.
+      scope.effect(() => () => controller.dispose());
 
       scope.slots.inject('settings.section', () => scope.slots.register({
         name: 'settings.section',

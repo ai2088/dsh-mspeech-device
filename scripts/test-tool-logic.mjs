@@ -4,6 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { DeviceService, _internals } from '../lib/service.js';
+import { createDeviceTool } from '../lib/tool.js';
 
 assert.deepEqual(_internals.scaleRgb([255, 255, 255], 0), [85, 85, 85]);
 assert.deepEqual(_internals.scaleRgb([255, 255, 255], 1), [170, 170, 170]);
@@ -92,3 +93,32 @@ await assert.rejects(
 );
 
 console.log('PASS: light scaling, duration defaults, setter routing, validation');
+
+// The tool owns a short lease for every action except status, and releases it
+// even when the action throws.
+const leaseLog = [];
+let leased = 0;
+const leaseService = {
+  config: { waitTimeoutMs: 3000 },
+  acquire(owner) { leaseLog.push(['acquire', owner]); leased += 1; return true; },
+  release(owner) { leaseLog.push(['release', owner]); leased -= 1; return false; },
+  status() { return { ok: true, lifecycle: 'inactive' }; },
+  async list() { return { ok: true, count: 0, devices: [] }; },
+  async setScalar() { throw new Error('lease test write failed'); },
+};
+const tool = createDeviceTool(leaseService);
+assert.equal((await tool.execute({ action: 'status' }, {})).lifecycle, 'inactive');
+assert.equal(leaseLog.length, 0);
+assert.equal((await tool.execute({ action: 'list' }, {})).ok, true);
+assert.equal(leaseLog.length, 2);
+assert.match(leaseLog[0][1], /^tool:/);
+assert.equal(leaseLog[0][1], leaseLog[1][1]);
+assert.equal(leased, 0);
+await assert.rejects(
+  () => tool.execute({ action: 'set_dpi', value: 1600 }, {}),
+  /lease test write failed/,
+);
+assert.equal(leaseLog.length, 4);
+assert.equal(leased, 0);
+
+console.log('PASS: tool acquires a temporary lease for non-status actions and releases it on success/failure');
