@@ -6,7 +6,7 @@
 
 - 包名：`@local/dsh-mspeech-device`
 - Host 工具：`mspeech_device`
-- 支持的 DSH：`^0.3.0-rc.3`
+- 支持的 DSH：`^0.3.0-rc.3`（已在 `0.3.0-rc.3`、`0.3.0-rc.4` 验证）
 - 支持平台：macOS arm64 / x64、Windows x64（Linux 不支持）
 
 ## 安装
@@ -158,7 +158,7 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 
 ## 验证边界
 
-已在本机 macOS arm64、DSH `0.3.0-rc.3` 验证：
+已在本机 macOS arm64、DSH `0.3.0-rc.3` 与 `0.3.0-rc.4` 验证：
 
 - 早期版本在 AM50 Pro（1044，BLE，`mspeech` 频道）上验证了 `list` / `get`、DPI 写入 1600 后重连读回、恢复 2100、`stop/destroy` 返回 0 与句柄释放。
 - **0.3.0 按需打开**：插件禁用再启用后、设备页面未打开时，`status` 为 `lifecycle=inactive`、`addonPath=null`、`error=null`、`ui.activeLeases=0`、`stateRequests=0`；调用 `mspeech_device list` 后立即变回 `closed`、`loaded=false`、`handleHeld=false`、`lastClose.ok=true`、`activeLeases=0`，证明工具只临时持有句柄。
@@ -167,6 +167,7 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - **0.3.2 设备详情布局**：详情改为同级 4 项事实（连接方式、电量、MAC / 序列号、固件版本），电量只显示整数百分比，无电压、小数和电量条。jsdom 测试断言标签顺序、整数值、无电压文本和 MAC/连接同级结构。Orca 无法在另一 Stage Manager 舞台后台点击，0.3.2 最新布局尚未重新获取真实窗口截图。
 - `npm test` 通过：MD-FastAPI 电量曲线（AM60 22 点 LUT、干电池/键盘/特殊鼠标/标准，含 summary 集成）、简化目录（69 型号/67 图/50 DPI/12 回报率/12 灯光）、工具逻辑、Host UI Remote 租约与图片 RPC、jsdom React 界面测试（真实名称、图片、电量、即时 DPI/回报率/灯光写入、固定档位写入索引、失败回滚、自动选中与中英文）。
 - 已核对 `dist/client.js` 语法和 `window.__ModuleLoader__.load` 注册导出。
+- **0.3.0-rc.4 升级恢复**：升级后 `dist/client.js` 与 `dist/build.json` 从工作树丢失，Host `include:mspeech-device` 仍为 `active`，但 Client 没有注册到 `sidebar.panellist`，左侧入口消失。执行 `npm run build` 恢复构建产物，并在插件管理器中关闭再启用 `mspeech-device` 后，`sidebar.panellist` 和 `main` 的 `mspeech-device-panel` 注册恢复；真实窗口显示“马道智能设备”侧边栏入口，页面显示 `已连接 2 台`（AM60 USB 与 AM50 Pro 蓝牙）、设备详情、DPI、回报率和灯光卡片，`status` 显示 `lifecycle=active`、`activeLeases=1`。
 
 尚未验证：
 
@@ -175,6 +176,16 @@ dsh plugin --profile <profile> add /absolute/path/to/local-dsh-mspeech-device-0.
 - **真实 UI 点击触发的 `invoke`**：Orca 后台 AX 点击在本机 Electron 页面返回 `unverified (suspected noop)`，坐标点击被另一 Stage Manager 舞台拒绝，`ui.invokeRequests` 仍为 0。真实页面已确认 `enter/state/leave` 和租约切换；`invoke` 的 Host 映射与 React 控件调用链由自动化测试覆盖；
 - 窄窗口、浅色主题以及滚动到灯光卡底部未截图检查；已为页面根容器添加 `height:100%; max-height:100vh; overflow-y:auto` 的独立滚动样式，但更小窗口下的实际滚动尚未截图验证；0.3.1 的 1718×987 暗色窗口截图已确认产品图、电量与卡片布局，0.3.2 的新事实网格由自动化测试覆盖；
 - `set_light` / `set_backlight` / `set_led_intensity` 的真机写入效果（参数语义与 Assistant5 映射有单元测试）。
+
+## DSH 升级后左侧入口消失
+
+若升级 DSH 后 Host 工具仍在，但左侧边栏没有“马道智能设备”：
+
+1. 在插件目录运行 `npm run build`，确认 `dist/client.js` 存在。
+2. 在 DSH 的插件管理中把 `mspeech-device` 关闭再启用，或重启 DSH，让 Client 模块重新注册。
+3. 重载 DSH 窗口。
+
+`0.3.0-rc.4` 升级时遇到过一次 `dist` 构建产物在工作树中丢失：`engines.dsh` 的 `^0.3.0-rc.3` 范围接受 `0.3.0-rc.4`，Host 插件也保持 `active`，所以不是版本兼容性拒绝。重建产物并重新注册 Client 后页面恢复。
 
 ## 开发
 
